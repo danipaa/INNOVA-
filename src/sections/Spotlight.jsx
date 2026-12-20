@@ -52,6 +52,7 @@ export default function Spotlight() {
 
               <div className="spot-media" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
                 <div className="spot-stage" data-cursor={cur && cur.type === 'video' ? 'play' : undefined}>
+                  {cur && <div className="spot-bg" style={{ backgroundImage: `url(${cur.poster || cur.src})` }} />}
                   <AnimatePresence mode="wait">
                     {media === null ? (
                       <motion.div key="load" className="spot-empty" exit={{ opacity: 0 }}><span className="ring" /></motion.div>
@@ -64,12 +65,13 @@ export default function Spotlight() {
                         onEnded={() => setI(n => (n + 1) % media.length)}
                         initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .8 }} />
                     ) : (
-                      <motion.img key={cur.src} src={cur.src} alt={cur.caption}
+                      <motion.img key={cur.src} src={cur.src} alt={cur.caption} className={cur.wide ? 'wide' : ''}
                         initial={{ opacity: 0, scale: 1.06, filter: 'blur(10px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
                         exit={{ opacity: 0, filter: 'blur(10px)' }} transition={{ duration: 1, ease: [.22, 1, .36, 1] }} />
                     )}
                   </AnimatePresence>
                   {cur && <span className="spot-cap">{cur.caption}</span>}
+                  {cur && <span className="spot-count">{i + 1} / {media.length}</span>}
                 </div>
                 {media && media.length > 1 && (
                   <div className="spot-thumbs">
