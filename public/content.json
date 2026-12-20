@@ -1,0 +1,373 @@
+{
+ "project": {
+  "client": "Innova of USA",
+  "title": "Wall Video",
+  "event": "AHR Expo 2027",
+  "screen": "40 × 7 ft LED wall",
+  "artist": "Daniyal Murtaza",
+  "lastUpdated": "2026-12-20",
+  "milestones": {
+   "firstDraft": "2026-12-27",
+   "finalVideo": "2027-01-05",
+   "expo": "2027-01-25"
+  }
+ },
+ "latest": {
+  "date": "2026-12-20",
+  "title": "Casoni Tower and the NYC skyline",
+  "text": "Built to the real 785 ft tower, inside the real Midtown skyline.",
+  "media": [
+   {
+    "type": "video",
+    "src": "/media/latest/casoni-360-rendered.mp4",
+    "caption": "Casoni Tower, 360° turnaround",
+    "w": 720,
+    "h": 1280,
+    "poster": "/media/latest/casoni-360-rendered.jpg"
+   },
+   {
+    "type": "image",
+    "src": "/media/latest/midtown-a.webp",
+    "caption": "Midtown skyline with the Empire State Building",
+    "w": 2800,
+    "h": 490
+   },
+   {
+    "type": "image",
+    "src": "/media/latest/casoni-sixth-avenue.webp",
+    "caption": "Casoni from Sixth Avenue",
+    "w": 1067,
+    "h": 1600
+   },
+   {
+    "type": "image",
+    "src": "/media/latest/site-d.webp",
+    "caption": "The site at Sixth Ave and West 37th St",
+    "w": 2800,
+    "h": 490
+   },
+   {
+    "type": "image",
+    "src": "/media/latest/casoni-arrival.webp",
+    "caption": "The podium and the arrival",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "type": "image",
+    "src": "/media/latest/casoni-sky-terrace.webp",
+    "caption": "Sky terrace",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "type": "image",
+    "src": "/media/latest/casoni-lantern.webp",
+    "caption": "The crown, lit",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "type": "image",
+    "src": "/media/latest/sixth-avenue-b.webp",
+    "caption": "Looking down Sixth Avenue",
+    "w": 2800,
+    "h": 490
+   },
+   {
+    "type": "image",
+    "src": "/media/latest/upper-floor-c.webp",
+    "caption": "The view from an upper floor",
+    "w": 2800,
+    "h": 490
+   },
+   {
+    "type": "image",
+    "src": "/media/latest/casoni-south-return.webp",
+    "caption": "South side of the tower",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "type": "video",
+    "src": "/media/latest/casoni-360-model.mp4",
+    "caption": "Model pass, 360° turnaround",
+    "w": 720,
+    "h": 1280,
+    "poster": "/media/latest/casoni-360-model.jpg"
+   }
+  ]
+ },
+ "phases": [
+  {
+   "id": "kickoff",
+   "title": "Kickoff and storyboard",
+   "date": "2026-12-07",
+   "status": "done",
+   "weight": 5
+  },
+  {
+   "id": "style",
+   "title": "Style frames and 3D product models",
+   "date": "2026-12-09",
+   "status": "done",
+   "weight": 10
+  },
+  {
+   "id": "rev1",
+   "title": "Room, revision 01",
+   "date": "2026-12-15",
+   "status": "done",
+   "weight": 10
+  },
+  {
+   "id": "rev2",
+   "title": "Room, revision 02",
+   "date": "2026-12-17",
+   "status": "done",
+   "weight": 10
+  },
+  {
+   "id": "rev3",
+   "title": "Room, revision 03",
+   "date": "2026-12-21",
+   "status": "active",
+   "weight": 10,
+   "progress": 40
+  },
+  {
+   "id": "tower",
+   "title": "Casoni Tower, NYC skyline and drone shot",
+   "date": "2026-12-20",
+   "status": "done",
+   "weight": 15
+  },
+  {
+   "id": "draft",
+   "title": "Animation, first draft",
+   "date": "2026-12-27",
+   "status": "next",
+   "weight": 20
+  },
+  {
+   "id": "review",
+   "title": "Your review and polish",
+   "date": "2026-12-31",
+   "status": "next",
+   "weight": 10
+  },
+  {
+   "id": "final",
+   "title": "Final video delivery",
+   "date": "2027-01-05",
+   "status": "next",
+   "weight": 10
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/latest/midtown-a.webp",
+   "title": "Midtown skyline with the Empire State Building",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 2800,
+   "h": 490
+  },
+  {
+   "src": "/media/latest/site-d.webp",
+   "title": "The Casoni site at Sixth Ave and West 37th St",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 2800,
+   "h": 490
+  },
+  {
+   "src": "/media/latest/sixth-avenue-b.webp",
+   "title": "Looking down Sixth Avenue",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 2800,
+   "h": 490
+  },
+  {
+   "src": "/media/latest/upper-floor-c.webp",
+   "title": "The view from an upper floor",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 2800,
+   "h": 490
+  },
+  {
+   "src": "/media/img/room-rev3.webp",
+   "title": "Room with the NYC view",
+   "tag": "Room",
+   "date": "2026-12-17",
+   "w": 1754,
+   "h": 309
+  },
+  {
+   "src": "/media/img/room-rev2.webp",
+   "title": "Room, revision 02",
+   "tag": "Room",
+   "date": "2026-12-15",
+   "w": 2400,
+   "h": 420
+  },
+  {
+   "src": "/media/img/room-rev2-labels.webp",
+   "title": "Products breaking out, with labels",
+   "tag": "Products",
+   "date": "2026-12-15",
+   "w": 2400,
+   "h": 420
+  },
+  {
+   "src": "/media/img/room-3d.webp",
+   "title": "How the depth illusion works",
+   "tag": "Room",
+   "date": "2026-12-09",
+   "w": 1277,
+   "h": 390
+  },
+  {
+   "src": "/media/img/couple-closeup.webp",
+   "title": "The couple on the sofa",
+   "tag": "Couple",
+   "date": "2026-12-15",
+   "w": 1716,
+   "h": 854
+  },
+  {
+   "src": "/media/img/room-corner.webp",
+   "title": "Vertical Stack in its wall opening",
+   "tag": "Room",
+   "date": "2026-12-15",
+   "w": 1383,
+   "h": 758
+  },
+  {
+   "src": "/media/latest/casoni-sixth-avenue.webp",
+   "title": "Casoni from Sixth Avenue",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "/media/latest/casoni-arrival.webp",
+   "title": "The podium and the arrival",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 1280,
+   "h": 1600
+  },
+  {
+   "src": "/media/latest/casoni-sky-terrace.webp",
+   "title": "Sky terrace",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "src": "/media/latest/casoni-lantern.webp",
+   "title": "The crown, lit",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "src": "/media/latest/casoni-south-return.webp",
+   "title": "South side of the tower",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "src": "/media/latest/casoni-golden-light.webp",
+   "title": "Casoni in golden light",
+   "tag": "Tower and city",
+   "date": "2026-12-20",
+   "w": 1000,
+   "h": 1600
+  },
+  {
+   "src": "/media/img/prod-fancoil.webp",
+   "title": "Indoor Fan Coil",
+   "tag": "Products",
+   "date": "2026-12-09",
+   "w": 891,
+   "h": 409
+  },
+  {
+   "src": "/media/img/prod-erv.webp",
+   "title": "ERV System",
+   "tag": "Products",
+   "date": "2026-12-09",
+   "w": 850,
+   "h": 463
+  },
+  {
+   "src": "/media/img/prod-exhaust.webp",
+   "title": "Bathroom Exhaust Fan",
+   "tag": "Products",
+   "date": "2026-12-09",
+   "w": 839,
+   "h": 492
+  },
+  {
+   "src": "/media/img/prod-outdoor.webp",
+   "title": "Outdoor Unit",
+   "tag": "Products",
+   "date": "2026-12-09",
+   "w": 515,
+   "h": 649
+  }
+ ],
+ "videos": [
+  {
+   "src": "/media/latest/casoni-360-rendered.mp4",
+   "poster": "/media/latest/casoni-360-rendered.jpg",
+   "title": "Casoni Tower, 360° turnaround",
+   "date": "2026-12-20",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/media/latest/casoni-360-model.mp4",
+   "poster": "/media/latest/casoni-360-model.jpg",
+   "title": "Casoni Tower, model pass",
+   "date": "2026-12-20",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/media/video/couple-animation-preview.mp4",
+   "poster": "/media/video/couple-animation-preview.jpg",
+   "title": "Couple animation preview",
+   "date": "2026-12-15",
+   "w": 668,
+   "h": 462
+  }
+ ],
+ "models": [
+  {
+   "src": "/media/models/fancoil.glb",
+   "title": "Indoor Fan Coil"
+  },
+  {
+   "src": "/media/models/erv.glb",
+   "title": "ERV System"
+  },
+  {
+   "src": "/media/models/exhaustfan.glb",
+   "title": "Bathroom Exhaust Fan"
+  },
+  {
+   "src": "/media/models/outdoorunit.glb",
+   "title": "Outdoor Unit"
+  }
+ ]
+}

@@ -1,38 +1,18 @@
-import { phases, project } from './data/project'
-
-export const fmt = (iso, opts = { month: 'short', day: 'numeric' }) =>
-  new Date(iso + 'T12:00:00').toLocaleDateString('en-US', opts)
-
-export const fmtLong = (iso) => fmt(iso, { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' })
-
-export const daysUntil = (iso) => {
-  const now = new Date()
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-  const t = new Date(iso + 'T00:00:00')
-  return Math.round((t - today) / 864e5)
+const d = (s) => new Date(s + 'T12:00:00')
+export const fmt = (s) => d(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+export const fmtLong = (s) => d(s).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+export const daysUntil = (s) => {
+  const t = new Date(); t.setHours(12, 0, 0, 0)
+  return Math.max(0, Math.round((d(s) - t) / 864e5))
 }
-
-export function overall() {
-  const total = phases.reduce((s, p) => s + p.weight, 0)
-  const done = phases.reduce((s, p) =>
-    s + (p.status === 'done' ? p.weight : p.status === 'active' ? p.weight * (p.progress || 0) / 100 : 0), 0)
-  return {
-    pct: Math.round(done / total * 100),
-    done: phases.filter(p => p.status === 'done').length,
-    active: phases.filter(p => p.status === 'active').length,
-    next: phases.filter(p => p.status === 'next').length,
-    total: phases.length,
-  }
+export const overall = (phases) => {
+  const tot = phases.reduce((a, p) => a + p.weight, 0) || 1
+  const got = phases.reduce((a, p) => a + (p.status === 'done' ? p.weight : p.status === 'active' ? p.weight * (p.progress || 0) / 100 : 0), 0)
+  return Math.round((got / tot) * 100)
 }
+export const isVideo = (src = '') => /\.(mp4|webm|mov)$/i.test(src)
 
-export const nextMilestone = () => {
-  const m = project.milestones
-  const list = [
-    { key: 'firstDraft', label: 'First animation draft', date: m.firstDraft },
-    { key: 'finalVideo', label: 'Final video delivery', date: m.finalVideo },
-    { key: 'expo', label: 'AHR Expo opens', date: m.expo },
-  ]
-  return list.find(x => daysUntil(x.date) >= 0) || list[list.length - 1]
+export async function loadContent() {
+  const r = await fetch('/content.json?v=' + Date.now(), { cache: 'no-store' })
+  return r.json()
 }
-
-export const statusLabel = { done: 'Done', active: 'In progress', next: 'Up next' }
