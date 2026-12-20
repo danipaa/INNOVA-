@@ -2,6 +2,7 @@ import { Cursor, ScrollBar, Aurora } from './components/ui'
 import { Preloader, ClickSpark, VelocityMarquee } from './components/bits'
 import Nav from './sections/Nav'
 import Hero from './sections/Hero'
+import Spotlight from './sections/Spotlight'
 import Roadmap from './sections/Roadmap'
 import Latest from './sections/Latest'
 import Gallery from './sections/Gallery'
@@ -21,6 +22,7 @@ export default function App() {
       <Cursor />
       <Nav />
       <main>
+        <Spotlight />
         <Hero />
         <VelocityMarquee text="Innova · AHR Expo 2027 · Wall Video" />
         <Roadmap />

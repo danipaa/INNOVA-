@@ -19,7 +19,7 @@ export const project = {
     finalVideo: '2027-01-05',
     expo: '2027-01-25',
   },
-  headline: 'The room is approved in direction. Now building the Casoni Tower and the NYC skyline.',
+  headline: 'The Casoni Tower, the NYC skyline and the drone shot are done. Next up: the final room updates and the first animation draft.',
 }
 
 // Weight = how big each phase is in the overall progress bar.
@@ -35,8 +35,8 @@ export const phases = [
     note: 'Upscale dining set, consistent art, consistent NYC view through every window.' },
   { id: 'rev3', title: 'Room, revision 03', date: '2026-12-21', status: 'active', progress: 40, weight: 10,
     note: 'Realistic couple, Vertical Stack in the center column, wall-to-wall windows, neutral art.' },
-  { id: 'tower', title: 'Casoni Tower and NYC skyline', date: '2026-12-23', status: 'active', progress: 60, weight: 15,
-    note: 'Tower and skyline modeled at real scale. Photoreal facades and sunset lighting in progress.' },
+  { id: 'tower', title: 'Casoni Tower, NYC skyline and drone shot', date: '2026-12-20', status: 'done', weight: 15,
+    note: 'The real Casoni Tower and the Midtown skyline built at real size and placement, plus the drone shot through the vertical fins.' },
   { id: 'draft', title: 'Animation, first draft', date: '2026-12-27', status: 'next', weight: 20,
     note: 'The full 30-second loop: skyline, fly-through the fins, the room and the products.' },
   { id: 'review', title: 'Your review and polish', date: '2026-12-31', status: 'next', weight: 10,
@@ -48,9 +48,9 @@ export const phases = [
 export const latest = {
   label: 'Latest update',
   date: '2026-12-20',
-  title: 'Revision 03 is underway',
+  title: 'Tower and skyline done, room updates next',
   summary:
-    'Your notes from Thursday are being applied. The tower and the skyline are modeled, and the room is getting its final layout.',
+    'The exterior is complete: the Casoni Tower, the surrounding NYC skyline and the drone shot. Your room notes from Thursday are being applied now.',
   items: [
     { text: 'Replace the couple with realistic, photoscanned people', status: 'active' },
     { text: 'Move the Vertical Stack to the center column, same width', status: 'active' },
@@ -59,7 +59,23 @@ export const latest = {
     { text: 'More neutral artwork', status: 'active' },
     { text: 'Casoni Tower modeled to the real building', status: 'done' },
     { text: 'NYC skyline modeled at real size and placement', status: 'done' },
-    { text: 'Photoreal facades and sunset sky on the skyline', status: 'active' },
+    { text: 'Drone shot through the vertical fins', status: 'done' },
+  ],
+}
+
+// Shown at the very top of the site. Put the newest renders and clips here.
+// Files go in /public/media/latest/. Anything that is missing is skipped automatically.
+export const highlight = {
+  date: '2026-12-20',
+  label: 'New this update',
+  title: 'The Casoni Tower and the NYC skyline, built.',
+  summary: 'The real Casoni Tower at 989 Sixth Avenue, the surrounding Midtown skyline at real size and placement, and the drone shot that flies through the tower’s vertical fins into the apartment.',
+  points: ['Casoni Tower, modeled to the real building', 'Midtown NYC skyline, real size and placement', 'Drone shot through the vertical fins'],
+  media: [
+    { type: 'video', src: '/media/latest/drone-shot.mp4', poster: '/media/latest/drone-shot.jpg', caption: 'Drone shot through the vertical fins' },
+    { type: 'image', src: '/media/latest/casoni-tower.jpg', caption: 'The Casoni Tower' },
+    { type: 'image', src: '/media/latest/nyc-skyline.jpg', caption: 'The NYC skyline around Casoni' },
+    { type: 'image', src: '/media/latest/tower-closeup.jpg', caption: 'Facade and vertical fins, close up' },
   ],
 }
 

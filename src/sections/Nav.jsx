@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { project } from '../data/project'
 import { fmt } from '../lib'
 
-const links = [['#roadmap', 'Roadmap'], ['#latest', 'Latest'], ['#gallery', 'Renders'], ['#videos', 'Videos'], ['#models', '3D'], ['#revisions', 'Revisions']]
+const links = [['#new', 'New'], ['#roadmap', 'Roadmap'], ['#latest', 'Latest'], ['#gallery', 'Renders'], ['#videos', 'Videos'], ['#models', '3D'], ['#revisions', 'Revisions']]
 
 export const go = (e, href) => {
   e.preventDefault()
