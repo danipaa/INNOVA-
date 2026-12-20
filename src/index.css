@@ -1,0 +1,56 @@
+:root{
+  --bg:#0b0a09;--bg2:#12100e;--ink:#efe8dc;--cream:#f1dfc1;--muted:#a39a8d;--faint:#5d564e;
+  --acc:#ff5a36;--acc2:#ffb38a;--ok:#9fe0b4;
+  --line:rgba(241,223,193,.12);--line2:rgba(241,223,193,.2);
+  --glass:linear-gradient(160deg,rgba(255,244,228,.085),rgba(255,244,228,.025) 45%,rgba(255,244,228,.015));
+  --r:26px;--ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:90px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (hover:hover) and (pointer:fine){body,a,button{cursor:none}}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:4px;border-radius:8px}
+::selection{background:rgba(255,90,54,.35)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em}
+em{font-style:italic;color:var(--cream)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.section{padding:clamp(80px,12vw,150px) 0 0}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 2px rgba(255,90,54,.7)}
+.h2{font-size:clamp(40px,6.5vw,80px);margin-top:16px}
+.lede{color:var(--muted);font-size:clamp(16px,1.6vw,18px);max-width:58ch;margin:18px 0 0}
+
+/* glass */
+.glass{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);
+  backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,246,232,.14);overflow:hidden;isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,-999px) var(--my,-999px),rgba(255,170,120,.12),transparent 60%);transition:opacity .4s}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
+  background:radial-gradient(360px circle at var(--mx,-999px) var(--my,-999px),rgba(255,190,150,.55),transparent 60%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:8px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.done{color:var(--ok);border-color:rgba(159,224,180,.3)}
+.pill.active{color:var(--acc2);border-color:rgba(255,179,138,.35)}
+.pill.active i{animation:pulse 1.8s infinite}
+.pill.next{color:var(--muted)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,179,138,.7)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;
+  background:var(--cream);color:#16110c;box-shadow:0 18px 40px -18px rgba(241,223,193,.55),inset 0 1px 0 #fff}
+.btn.ghost{background:rgba(241,223,193,.06);color:var(--ink);border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,246,232,.12)}
+
+.grain{position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;animation:grain 1.2s steps(6) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
