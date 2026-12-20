@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion'
 import { gallery, galleryTabs } from '../data/project'
 import { fmt } from '../lib'
-import { Reveal, SplitText, Tilt } from '../components/ui'
+import { Reveal, Tilt } from '../components/ui'
+import { BlurText, ShinyText } from '../components/bits'
 
 export default function Gallery() {
   const [tab, setTab] = useState('All')
@@ -24,8 +25,8 @@ export default function Gallery() {
   return (
     <section id="gallery" className="section">
       <div className="wrap">
-        <Reveal><span className="kicker">Preview renders</span></Reveal>
-        <h2 className="h2"><SplitText text="Shots from" /> <em><SplitText text="the work so far." delay={.15} /></em></h2>
+        <Reveal><span className="kicker"><ShinyText>Preview renders</ShinyText></span></Reveal>
+        <h2 className="h2"><BlurText text="Shots from" /> <em><BlurText text="the work so far." delay={.15} /></em></h2>
         <Reveal delay={.1}><p className="lede">Stills from each stage. Wide frames show the full 40 × 7 ft screen. Click any image to view it large.</p></Reveal>
 
         <LayoutGroup>

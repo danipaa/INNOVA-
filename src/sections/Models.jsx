@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { models } from '../data/project'
-import { Reveal, SplitText } from '../components/ui'
+import { Reveal } from '../components/ui'
+import { BlurText, ShinyText } from '../components/bits'
 
 export default function Models() {
   const ref = useRef(null)
@@ -13,8 +14,8 @@ export default function Models() {
   return (
     <section id="models" className="section" ref={ref}>
       <div className="wrap">
-        <Reveal><span className="kicker">3D models</span></Reveal>
-        <h2 className="h2"><SplitText text="The products," /> <em><SplitText text="in 3D." delay={.15} /></em></h2>
+        <Reveal><span className="kicker"><ShinyText>3D models</ShinyText></span></Reveal>
+        <h2 className="h2"><BlurText text="The products," /> <em><BlurText text="in 3D." delay={.15} /></em></h2>
         <Reveal delay={.1}><p className="lede">The same models that fly out of the wall in the video. Drag to spin, scroll or pinch to zoom.</p></Reveal>
 
         <div className="mgrid">

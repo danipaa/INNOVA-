@@ -2,15 +2,16 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { revisions } from '../data/project'
 import { fmt, statusLabel } from '../lib'
-import { Reveal, SplitText } from '../components/ui'
+import { Reveal } from '../components/ui'
+import { BlurText, ShinyText } from '../components/bits'
 
 export default function Revisions() {
   const [open, setOpen] = useState(0)
   return (
     <section id="revisions" className="section">
       <div className="wrap">
-        <Reveal><span className="kicker">Revision log</span></Reveal>
-        <h2 className="h2"><SplitText text="Your feedback," /> <em><SplitText text="and what we did." delay={.15} /></em></h2>
+        <Reveal><span className="kicker"><ShinyText>Revision log</ShinyText></span></Reveal>
+        <h2 className="h2"><BlurText text="Your feedback," /> <em><BlurText text="and what we did." delay={.15} /></em></h2>
         <Reveal delay={.1}><p className="lede">Every round of notes, newest first, and where each one stands.</p></Reveal>
 
         <div className="revs">

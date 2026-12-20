@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { latest, compare, deliverables, waitingOn } from '../data/project'
 import { fmt, statusLabel } from '../lib'
-import { Reveal, SplitText, Tilt } from '../components/ui'
+import { Reveal, Tilt } from '../components/ui'
+import { BlurText, ShinyText } from '../components/bits'
 
 function Compare() {
   const box = useRef(null)
@@ -32,8 +33,8 @@ export default function Latest() {
   return (
     <section id="latest" className="section">
       <div className="wrap">
-        <Reveal><span className="kicker">{latest.label} · {fmt(latest.date)}</span></Reveal>
-        <h2 className="h2"><SplitText text={latest.title} /></h2>
+        <Reveal><span className="kicker"><ShinyText>{latest.label} · {fmt(latest.date)}</ShinyText></span></Reveal>
+        <h2 className="h2"><BlurText text={latest.title} /></h2>
         <Reveal delay={.1}><p className="lede">{latest.summary}</p></Reveal>
 
         <div className="latest-grid">
@@ -65,7 +66,7 @@ export default function Latest() {
         </div>
 
         <Reveal className="cmp-wrap">
-          <div className="cmp-head"><span className="kicker">Before and after</span><span className="hint">Drag across the image</span></div>
+          <div className="cmp-head"><span className="kicker"><ShinyText>Before and after</ShinyText></span><span className="hint">Drag across the image</span></div>
           <Tilt max={2}><div className="glass cmp-card"><Compare /></div></Tilt>
         </Reveal>
       </div>

@@ -2,7 +2,8 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
 import { phases } from '../data/project'
 import { fmt, statusLabel, overall } from '../lib'
-import { Reveal, SplitText } from '../components/ui'
+import { Reveal } from '../components/ui'
+import { BlurText, ShinyText } from '../components/bits'
 
 export default function Roadmap() {
   const ref = useRef(null)
@@ -13,8 +14,8 @@ export default function Roadmap() {
   return (
     <section id="roadmap" className="section">
       <div className="wrap">
-        <Reveal><span className="kicker">Roadmap</span></Reveal>
-        <h2 className="h2"><SplitText text="Where we are," /> <em><SplitText text="at a glance." delay={.2} /></em></h2>
+        <Reveal><span className="kicker"><ShinyText>Roadmap</ShinyText></span></Reveal>
+        <h2 className="h2"><BlurText text="Where we are," /> <em><BlurText text="at a glance." delay={.2} /></em></h2>
         <Reveal delay={.1}><p className="lede">Every phase from kickoff to the final file. Done, in progress and still ahead, with the date for each.</p></Reveal>
 
         <Reveal delay={.15} className="glass segbar-card">

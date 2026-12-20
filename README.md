@@ -2,7 +2,7 @@
 
 A private progress page for Lisa (Innova of USA) showing the AHR Expo 2027 wall video: roadmap, latest revision, renders, videos, 3D models and the revision log.
 
-Built with React, Vite, Framer Motion, Lenis smooth scroll and Google model-viewer.
+Built with React, Vite, Framer Motion, Lenis smooth scroll, a WebGL silk background, React Bits-style effects and Google model-viewer.
 
 ## Posting an update (no coding needed)
 

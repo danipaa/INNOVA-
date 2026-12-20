@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { videos, upcomingVideos, pano, project } from '../data/project'
 import { fmt, daysUntil } from '../lib'
-import { Reveal, SplitText, Tilt } from '../components/ui'
+import { Reveal, Tilt } from '../components/ui'
+import { BlurText, ShinyText } from '../components/bits'
 
 function VideoCard({ v }) {
   const ref = useRef(null)
@@ -71,8 +72,8 @@ export default function Videos() {
   return (
     <section id="videos" className="section">
       <div className="wrap">
-        <Reveal><span className="kicker">Videos and previews</span></Reveal>
-        <h2 className="h2"><SplitText text="Motion," /> <em><SplitText text="as it comes together." delay={.15} /></em></h2>
+        <Reveal><span className="kicker"><ShinyText>Videos and previews</ShinyText></span></Reveal>
+        <h2 className="h2"><BlurText text="Motion," /> <em><BlurText text="as it comes together." delay={.15} /></em></h2>
         <Reveal delay={.1}><p className="lede">Animation previews, sample clips and drafts appear here as soon as they are rendered.</p></Reveal>
 
         <div className="vgrid">
@@ -82,7 +83,7 @@ export default function Videos() {
             return (
               <Reveal key={u.title} delay={.08 * (i + 1)}>
                 <div className="glass vcard soon">
-                  <div className="vwrap soonbox"><div className="soon-in"><span className="kicker">Coming</span><b>{fmt(date)}</b><small>{Math.max(0, daysUntil(date))} days</small></div></div>
+                  <div className="vwrap soonbox"><div className="soon-in"><span className="kicker"><ShinyText>Coming</ShinyText></span><b>{fmt(date)}</b><small>{Math.max(0, daysUntil(date))} days</small></div></div>
                   <div className="vmeta"><b>{u.title}</b><span>Will play right here when it is ready</span></div>
                 </div>
               </Reveal>
@@ -92,7 +93,7 @@ export default function Videos() {
 
         <Reveal className="glass panocard">
           <div className="panohead">
-            <div><span className="kicker">360° view</span><h3>{pano.title}</h3></div>
+            <div><span className="kicker"><ShinyText>360° view</ShinyText></span><h3>{pano.title}</h3></div>
             <span className="hint">{pano.src ? 'Drag to look around' : 'Arrives with the animation draft'}</span>
           </div>
           {pano.src ? <Pano src={pano.src} type={pano.type} /> : (

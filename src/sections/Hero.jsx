@@ -2,7 +2,8 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { project, gallery } from '../data/project'
 import { overall, nextMilestone, daysUntil, fmt, fmtLong } from '../lib'
-import { Counter, Magnetic, SplitText } from '../components/ui'
+import { Counter, Magnetic } from '../components/ui'
+import { Silk, BlurText, ShinyText, StarBorder } from '../components/bits'
 import { go } from './Nav'
 
 function Ring({ pct }) {
@@ -11,7 +12,7 @@ function Ring({ pct }) {
     <div className="hring">
       <svg viewBox="0 0 220 220">
         <defs>
-          <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f1dfc1" /><stop offset="1" stopColor="#ff5a36" /></linearGradient>
+          <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f4e3bd" /><stop offset=".55" stopColor="#d6a35c" /><stop offset="1" stopColor="#c9d2e0" /></linearGradient>
         </defs>
         <circle cx="110" cy="110" r={r} className="trk" />
         <motion.circle cx="110" cy="110" r={r} className="val" strokeDasharray={c}
@@ -35,14 +36,15 @@ export default function Hero() {
   const strip = gallery.filter(g => g.wide)
   return (
     <section id="top" className="hero" ref={ref}>
+      <Silk />
       <div className="wrap">
         <motion.div style={{ y: yTitle, opacity: fade }}>
           <motion.span className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .4 }}>
-            {project.client} · {project.event} · {project.screen}
+            <ShinyText>{project.client} · {project.event} · {project.screen}</ShinyText>
           </motion.span>
           <h1 className="hero-t">
-            <SplitText text={project.title + ','} />
-            <br /><em><SplitText text="in progress." delay={.25} /></em>
+            <BlurText text={project.title + ','} delay={.3} />
+            <br /><em><BlurText text="in progress." delay={.55} wordClass="gradtext" /></em>
           </h1>
           <motion.p className="lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .9, duration: .8 }}>
             {project.headline}
@@ -59,7 +61,8 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          <motion.div className="glass hcard next" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .65, duration: 1, ease: [.22, 1, .36, 1] }}>
+          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .65, duration: 1, ease: [.22, 1, .36, 1] }}>
+          <StarBorder className="card" speed="7s"><div className="glass hcard next">
             <span className="kicker">Next milestone</span>
             <h3>{nm.label}</h3>
             <div className="bigdays"><b><Counter to={Math.max(0, daysUntil(nm.date))} /></b><span>days to go<br />{fmtLong(nm.date)}</span></div>
@@ -72,6 +75,7 @@ export default function Hero() {
               <Magnetic><a className="btn" href="#roadmap" onClick={(e) => go(e, '#roadmap')}>See the roadmap →</a></Magnetic>
               <Magnetic><a className="btn ghost" href="#gallery" onClick={(e) => go(e, '#gallery')}>Latest renders</a></Magnetic>
             </div>
+          </div></StarBorder>
           </motion.div>
         </div>
       </div>
