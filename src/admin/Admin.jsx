@@ -163,15 +163,28 @@ export default function Admin() {
     setC((x) => ({ ...x, videos: [...got.map((r) => ({ src: r.src, poster: r.poster, title: r.name, date: today(), w: r.w, h: r.h })), ...x.videos] }))
   }
 
+  const addModels = async (files) => {
+    const out = []
+    for (const f of files) {
+      if (!/\.glb$/i.test(f.name)) continue
+      if (f.size > 95e6) { alert(`${f.name} is too big for GitHub (95 MB max).`); continue }
+      if (f.size > 25e6 && !confirm(`${f.name} is ${(f.size / 1e6).toFixed(0)} MB, so it will load slowly. Add it anyway?`)) continue
+      const name = `${today()}-${f.name.toLowerCase().replace(/\.glb$/, '').replace(/[^a-z0-9]+/g, '-')}.glb`
+      setPending((p) => ({ ...p, ['public/media/models/' + name]: f }))
+      out.push({ src: '/media/models/' + name, title: niceName(f.name), group: 'Products' })
+    }
+    setC((x) => ({ ...x, models: [...(x.models || []), ...out] }))
+  }
+
   const newUpdate = () => {
     if (!confirm('Start a new update? The current one is replaced at the top of the site. Its renders stay in Renders and Videos.')) return
-    set({ latest: { date: today(), title: 'New update', text: '', media: [] } })
+    set({ latest: { date: today(), title: 'New update', text: '', status: 'working', statusLabel: '', media: [] } })
   }
 
   const publish = async () => {
     setBusy(true)
     try {
-      const used = new Set(JSON.stringify(c).match(/\/media\/uploads\/[^"]+/g) || [])
+      const used = new Set(JSON.stringify(c).match(/\/media\/(uploads|models)\/[^"]+/g) || [])
       const files = Object.entries(pending).filter(([p]) => used.has(p.replace(/^public/, ''))).map(([path, blob]) => ({ path, blob }))
       setStatus('Encoding files…')
       const b64 = await filesToB64(files)
@@ -183,7 +196,7 @@ export default function Admin() {
   }
 
   const pct = overall(c.phases)
-  const tabsList = [['latest', 'Latest update'], ['renders', 'Renders'], ['videos', 'Videos'], ['progress', 'Progress'], ['dates', 'Dates']]
+  const tabsList = [['models', '3D preview'], ['latest', 'Latest update'], ['renders', 'Renders'], ['videos', 'Videos'], ['progress', 'Progress'], ['dates', 'Dates']]
 
   return (
     <div className="ad">
@@ -213,6 +226,14 @@ export default function Admin() {
                 <div className="ad-grid">
                   <label>Title<input value={c.latest.title} onChange={(e) => set({ latest: { ...c.latest, title: e.target.value } })} /></label>
                   <label>Date<input type="date" value={c.latest.date} onChange={(e) => set({ latest: { ...c.latest, date: e.target.value } })} /></label>
+                  <label>Revision name<input value={c.latest.statusLabel || ''} onChange={(e) => set({ latest: { ...c.latest, statusLabel: e.target.value } })} placeholder="Revision 03" /></label>
+                  <div className="ad-statusbox"><span>Status shown on the site</span>
+                    <div className="ad-seg big">
+                      {[['working', 'Working on it'], ['done', 'Done · for review'], ['approved', 'Approved']].map(([s, l]) => (
+                        <button key={s} className={(c.latest.status || 'working') === s ? 'on ' + s : ''} onClick={() => set({ latest: { ...c.latest, status: s } })}>{l}</button>
+                      ))}
+                    </div>
+                  </div>
                   <label className="wide">One line (optional)<input value={c.latest.text} onChange={(e) => set({ latest: { ...c.latest, text: e.target.value } })} /></label>
                 </div>
                 <Uploader accept="image/*,video/mp4,video/webm,video/quicktime" label="Add images or videos" onFiles={addLatest}
@@ -223,6 +244,21 @@ export default function Admin() {
                     <Thumb src={m.src} poster={m.poster} video={m.type === 'video'} prev={prev} />
                     <input className="grow" value={m.caption} onChange={(e) => up({ caption: e.target.value })} placeholder="Caption" />
                     <span className="ad-meta">{m.type} · {m.w}×{m.h}</span>
+                  </>
+                )} />
+              </>
+            )}
+
+            {tab === 'models' && (
+              <>
+                <div className="ad-head"><h2>3D preview</h2><span className="ad-meta">.glb files, ideally under 15 MB · group = filter tab</span></div>
+                <Uploader accept=".glb,model/gltf-binary" label="Add 3D models (.glb)" onFiles={addModels} />
+                <datalist id="mgroups">{[...new Set((c.models || []).map((m) => m.group))].map((g) => <option key={g} value={g} />)}</datalist>
+                <List items={c.models || []} setItems={(m) => set({ models: m })} render={(m, up) => (
+                  <>
+                    <div className="ad-thumb"><span>3D</span></div>
+                    <input className="grow" value={m.title} onChange={(e) => up({ title: e.target.value })} />
+                    <input className="tag" list="mgroups" value={m.group} onChange={(e) => up({ group: e.target.value })} />
                   </>
                 )} />
               </>
@@ -263,9 +299,10 @@ export default function Admin() {
               <>
                 <div className="ad-head"><h2>Progress <span className="ad-big">{pct}%</span></h2>
                   <button className="ad-ghost" onClick={() => set({ phases: [...c.phases, { id: 'p' + Date.now(), title: 'New step', date: today(), status: 'next', weight: 10 }] })}>Add a step</button></div>
+                <label className="ad-note">Written update (shown above the progress list)<textarea rows="3" value={c.progressNote || ''} onChange={(e) => set({ progressNote: e.target.value })} /></label>
                 <List items={c.phases} k={(p) => p.id} setItems={(p) => set({ phases: p })} render={(p, up) => (
                   <>
-                    <input className="grow" value={p.title} onChange={(e) => up({ title: e.target.value })} />
+                    <div className="grow ad-stack"><input value={p.title} onChange={(e) => up({ title: e.target.value })} /><input className="small" value={p.note || ''} onChange={(e) => up({ note: e.target.value })} placeholder="Short note (optional)" /></div>
                     <input type="date" value={p.date} onChange={(e) => up({ date: e.target.value })} />
                     <div className="ad-seg">
                       {[['done', 'Done'], ['active', 'In progress'], ['next', 'Next']].map(([s, l]) => (
@@ -288,6 +325,11 @@ export default function Admin() {
                   <label>Expo opens<input type="date" value={c.project.milestones.expo} onChange={(e) => set({ project: { ...c.project, milestones: { ...c.project.milestones, expo: e.target.value } } })} /></label>
                 </div>
                 <p className="ad-meta" style={{ marginTop: 18 }}>"Updated" on the site is set to today each time you publish.</p>
+                <div className="ad-head" style={{ marginTop: 40 }}><h2>Footer</h2></div>
+                <div className="ad-grid">
+                  <label className="wide">Thank-you line<input value={c.footer?.title || ''} onChange={(e) => set({ footer: { ...c.footer, title: e.target.value } })} /></label>
+                  <label className="wide">Note<textarea rows="3" value={c.footer?.note || ''} onChange={(e) => set({ footer: { ...c.footer, note: e.target.value } })} /></label>
+                </div>
               </>
             )}
           </motion.div>

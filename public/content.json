@@ -7,7 +7,7 @@
   "artist": "Daniyal Murtaza",
   "lastUpdated": "2026-12-20",
   "milestones": {
-   "firstDraft": "2026-12-27",
+   "firstDraft": "2026-12-22",
    "finalVideo": "2027-01-05",
    "expo": "2027-01-25"
   }
@@ -96,7 +96,9 @@
     "h": 1280,
     "poster": "/media/latest/casoni-360-model.jpg"
    }
-  ]
+  ],
+  "status": "working",
+  "statusLabel": "Revision 03"
  },
  "phases": [
   {
@@ -133,21 +135,24 @@
    "date": "2026-12-21",
    "status": "active",
    "weight": 10,
-   "progress": 40
+   "progress": 40,
+   "note": "Couple, center Vertical Stack, framed windows, neutral art"
   },
   {
    "id": "tower",
    "title": "Casoni Tower, NYC skyline and drone shot",
    "date": "2026-12-20",
    "status": "done",
-   "weight": 15
+   "weight": 15,
+   "note": "Built from the architect's scheme and NYC city data"
   },
   {
    "id": "draft",
    "title": "Animation, first draft",
-   "date": "2026-12-27",
+   "date": "2026-12-22",
    "status": "next",
-   "weight": 20
+   "weight": 20,
+   "note": "If everything is approved by then"
   },
   {
    "id": "review",
@@ -355,19 +360,40 @@
  "models": [
   {
    "src": "/media/models/fancoil.glb",
-   "title": "Indoor Fan Coil"
+   "title": "Indoor Fan Coil",
+   "group": "Products"
   },
   {
    "src": "/media/models/erv.glb",
-   "title": "ERV System"
+   "title": "ERV System",
+   "group": "Products"
   },
   {
    "src": "/media/models/exhaustfan.glb",
-   "title": "Bathroom Exhaust Fan"
+   "title": "Bathroom Exhaust Fan",
+   "group": "Products"
   },
   {
    "src": "/media/models/outdoorunit.glb",
-   "title": "Outdoor Unit"
+   "title": "Outdoor Unit",
+   "group": "Products"
+  },
+  {
+   "src": "/media/models/casoni.glb",
+   "title": "Casoni Tower",
+   "group": "Casoni Tower",
+   "orbit": "auto 82deg auto"
+  },
+  {
+   "src": "/media/models/nyc-skyline.glb",
+   "title": "Midtown skyline with the Casoni Tower",
+   "group": "NYC Skyline",
+   "orbit": "auto 62deg 60%"
   }
- ]
+ ],
+ "progressNote": "The Casoni Tower and the Midtown skyline are built. I'm now finishing room revision 03 from your Dec 17 notes. Once you approve it, I'll send the first animation draft.",
+ "footer": {
+  "title": "Thank you, Lisa.",
+  "note": "Thanks for following along. This page updates as the work moves. To check the latest work at any time, open this same link and look at Recent renders near the top."
+ }
 }
