@@ -25,7 +25,7 @@ const link = (id) => ({ href: '#' + id, onClick: (e) => { e.preventDefault(); go
 const Eyebrow = ({ children }) => <motion.div className="mono eyebrow" {...rise()}><span className="rdot" />{children}</motion.div>
 
 /* ---------- nav ---------- */
-const LINKS = [['preview', '3D Preview'], ['animation', 'Animation'], ['render', 'Render'], ['next', 'Next steps'], ['feedback', 'Feedback']]
+const LINKS = [['preview', '3D Preview'], ['animation', 'Animation'], ['render', 'Render'], ['frames', 'Final frames'], ['next', 'Next steps'], ['feedback', 'Feedback']]
 function Nav({ pct }) {
   const [on, setOn] = useState('preview')
   const { scrollYProgress } = useScroll()
@@ -278,7 +278,7 @@ function Compare({ r, open }) {
         <motion.span className="handle" style={{ left }}><b tabIndex={0} role="slider" aria-label="Compare preview and render" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}
           onKeyDown={(e) => { const d = e.key === 'ArrowLeft' ? -5 : e.key === 'ArrowRight' ? 5 : 0; if (d) { e.preventDefault(); intro.current?.stop(); pos.set(Math.max(0, Math.min(100, pos.get() + d))) } }}>↔</b></motion.span>
       </div>
-      <button className="cmp-open" onClick={() => open([{ src: r.after, title: 'The room, rendered' }], 0)}>Open the render full size ↗</button>
+      <button className="cmp-open" onClick={() => open([{ src: r.after, title: 'The room, rendered', pano: true }], 0)}>Open the render full size ↗</button>
     </motion.div>
   )
 }
@@ -289,6 +289,75 @@ function Render({ r, open }) {
         <div className="head"><div><Eyebrow>{r.eyebrow}</Eyebrow><Title text={r.title} /></div><motion.p className="side" {...rise(0.1)}>{r.text}</motion.p></div>
       </div>
       <div className="wrap wide"><Compare r={r} open={open} /></div>
+    </section>
+  )
+}
+
+/* ---------- final frames: a reel that turns as you scroll ---------- */
+function Frame({ f, k, n, p, gap, onOpen, go }) {
+  const d = useTransform(p, (v) => k - v)
+  const y = useTransform(d, (v) => v * gap)
+  const rotateX = useTransform(d, (v) => Math.max(-52, Math.min(52, v * -34)))
+  const scale = useTransform(d, (v) => Math.max(0.74, 1 - Math.abs(v) * 0.13))
+  const opacity = useTransform(d, (v) => Math.max(0, 1 - Math.abs(v) * 0.62))
+  const visibility = useTransform(d, (v) => (Math.abs(v) > 1.7 ? 'hidden' : 'visible'))
+  const cap = useTransform(d, (v) => Math.max(0, 1 - Math.abs(v) * 2.6))
+  const zIndex = useTransform(d, (v) => 20 - Math.round(Math.abs(v) * 4))
+  return (
+    <motion.figure className="fr" style={{ y, rotateX, scale, opacity, visibility, zIndex, transformPerspective: 1500 }}>
+      <button className="fr-im" data-cursor="VIEW" onClick={() => (Math.abs(d.get()) < 0.5 ? onOpen() : go())} aria-label={'Open frame ' + (k + 1) + ', ' + f.title}>
+        <img src={f.src} alt={f.title} width="2400" height="420" decoding="async" />
+      </button>
+      <motion.figcaption style={{ opacity: cap }}><span className="mono">{pad(k + 1)} / {pad(n)}</span><b>{f.title}</b><span>{f.note}</span></motion.figcaption>
+    </motion.figure>
+  )
+}
+function Frames({ f, open }) {
+  const ref = useRef(null), stage = useRef(null)
+  const n = f.items.length
+  const flat = useMemo(() => innerWidth < 860 || innerHeight < 560 || matchMedia('(prefers-reduced-motion: reduce)').matches, [])
+  const [gap, setGap] = useState(300)
+  const [on, setOn] = useState(0)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  // hold each frame for a moment, then roll to the next
+  const target = useTransform(scrollYProgress, (v) => { const x = Math.max(0, Math.min(1, v)) * (n - 1), i = Math.floor(x), t = Math.max(0, Math.min(1, (x - i - 0.24) / 0.52)); return i + t * t * (3 - 2 * t) })
+  const p = useSpring(target, { stiffness: 170, damping: 30, mass: 0.5 })
+  useEffect(() => p.on('change', (v) => setOn(Math.max(0, Math.min(n - 1, Math.round(v))))), [p, n])
+  useEffect(() => {
+    if (flat) return
+    const m = () => { const im = stage.current?.querySelector('.fr-im'); if (im) setGap(im.offsetHeight + 84) }
+    m(); const ro = new ResizeObserver(m); ro.observe(stage.current); return () => ro.disconnect()
+  }, [flat])
+  const list = f.items.map((x) => ({ src: x.full || x.src, title: x.title, pano: true }))
+  const jump = (k) => { const el = ref.current, y = el.getBoundingClientRect().top + scrollY + ((el.offsetHeight - innerHeight) * k) / (n - 1); window.__lenis ? window.__lenis.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: 'smooth' }) }
+  return (
+    <section className="sec" id="frames">
+      <div className="wrap head"><div><Eyebrow>{f.eyebrow}</Eyebrow><Title text={f.title} /></div><motion.p className="side" {...rise(0.1)}>{f.text}</motion.p></div>
+      {flat ? (
+        <div className="wrap flat">
+          {f.items.map((x, k) => (
+            <motion.figure key={x.src} {...rise()}>
+              <button onClick={() => open(list, k)} aria-label={'Open frame ' + (k + 1) + ', ' + x.title}><img src={x.src} alt={x.title} loading="lazy" decoding="async" style={{ objectPosition: (x.focus ?? 50) + '% 50%' }} /></button>
+              <figcaption><span className="mono">{pad(k + 1)} / {pad(n)}</span><b>{x.title}</b><span>{x.note}</span></figcaption>
+            </motion.figure>
+          ))}
+        </div>
+      ) : (
+        <div className="reel" ref={ref} style={{ height: `calc(100svh + ${(n - 1) * 46}vh)` }}>
+          <div className="reel-in" ref={stage}>
+            {f.items.map((x, k) => <Frame key={x.src} f={x} k={k} n={n} p={p} gap={gap} onOpen={() => open(list, k)} go={() => jump(k)} />)}
+            <div className="reel-nav">
+              {f.items.map((x, k) => <button key={x.src} className={k === on ? 'on' : ''} onClick={() => jump(k)} aria-label={'Go to frame ' + (k + 1)} aria-current={k === on}><i /></button>)}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+function Before({ r }) {
+  return (
+    <section className="cards">
       <div className="wrap two">
         <Card {...rise(0)}><span className="mono">{r.timeframeLabel}</span><h3>{r.timeframe || r.timeframeEmpty}</h3><p>{r.timeframeNote}</p></Card>
         <Card {...rise(0.08)} className="warm"><span className="mono">Before we render</span><h3>{r.changesTitle}</h3><p>{r.changesText}</p><a className="tl" {...link('feedback')}>Leave a note <span aria-hidden="true">→</span></a></Card>
@@ -473,7 +542,7 @@ function Lightbox({ box, setBox }) {
       {box && (
         <motion.div className="lb" role="dialog" aria-modal="true" aria-label={it.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={() => setBox(null)}>
           <AnimatePresence mode="wait">
-            <motion.div key={box.i} className="lb-m" initial={{ opacity: 0, scale: 0.94, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.4, ease }} onClick={(e) => e.stopPropagation()}>
+            <motion.div key={box.i} className={'lb-m' + (it.pano ? ' pano' : '')} initial={{ opacity: 0, scale: 0.94, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.4, ease }} onClick={(e) => e.stopPropagation()}>
               {it.video ? <video src={it.src} controls autoPlay loop playsInline /> : <img src={it.src} alt={it.title} />}
             </motion.div>
           </AnimatePresence>
@@ -502,6 +571,8 @@ export default function App() {
         <Preview models={c.models || []} />
         <Animation a={c.animation} />
         <Render r={c.render} open={open} />
+        {c.frames?.items.length > 0 && <Frames f={c.frames} open={open} />}
+        <Before r={c.render} />
         <Picks p={c.picks} open={open} />
         <Next c={c} pct={pct} />
         <Achieved c={c} />

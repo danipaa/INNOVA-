@@ -234,3 +234,25 @@ h3{font-size:18px;letter-spacing:-.02em;line-height:1.25}
 @media(max-width:640px){.lb{padding:70px 10px}.lb .round.p,.lb .round.n{top:auto;bottom:60px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:520px){.filters button{padding:0 10px;font-size:13px}.filters sup{margin-left:2px}.side{max-width:none}.nav .btn.sm{padding:0 14px}}
+
+/* final frames */
+.reel{margin-top:-12vh;position:relative}
+.reel-in{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.reel-in::before,.reel-in::after{content:"";position:absolute;left:0;right:0;height:20%;z-index:30;pointer-events:none}
+.reel-in::before{top:0;background:linear-gradient(var(--bg) 20%,transparent)}.reel-in::after{bottom:0;background:linear-gradient(transparent,var(--bg) 80%)}
+.fr{grid-area:1/1;width:min(1260px,calc(100% - 140px));margin:0;will-change:transform,opacity}
+.fr-im{display:block;width:100%;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line2),0 40px 80px rgba(0,0,0,.55)}
+.fr-im img{width:100%;height:auto;aspect-ratio:40/7}
+.fr figcaption,.flat figcaption{display:flex;align-items:baseline;gap:4px 14px;margin-top:14px;font-size:14.5px;color:var(--ink2)}
+.fr figcaption b,.flat figcaption b{font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.reel-nav{position:absolute;right:clamp(10px,2vw,30px);top:50%;transform:translateY(-50%);display:grid;z-index:40}
+.reel-nav button{width:28px;height:24px;display:grid;place-items:center}
+.reel-nav i{width:6px;height:6px;border-radius:6px;background:var(--muted);opacity:.55;transition:all .4s var(--ease)}
+.reel-nav button.on i{height:20px;background:var(--cream);opacity:1}
+.flat{display:grid;gap:28px}
+.flat figure{margin:0}
+.flat button{display:block;width:100%}
+.flat img{width:100%;height:160px;object-fit:cover;border-radius:14px}
+.flat figcaption{flex-wrap:wrap;margin-top:10px}.flat figcaption>span:last-child{flex-basis:100%}
+.cards{padding-top:20px}
+@media(max-width:860px){.cards{padding-top:36px}.lb-m.pano{overflow-x:auto;width:100vw;padding:0 16px}.lb-m.pano img{max-width:none;height:42vh;width:auto}}

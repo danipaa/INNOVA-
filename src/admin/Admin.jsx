@@ -140,6 +140,10 @@ export default function Admin() {
     const got = await ingest(files, ['image', 'video'])
     setC((x) => ({ ...x, picks: { ...x.picks, items: [...got.map((r) => ({ src: r.src, poster: r.poster, title: r.name, w: r.w, h: r.h })), ...x.picks.items] } }))
   }
+  const addFrames = async (files) => {
+    const got = await ingest(files, ['image'])
+    setC((x) => ({ ...x, frames: { ...x.frames, items: [...x.frames.items, ...got.map((r) => ({ src: r.src, title: r.name, note: '', focus: 50 }))] } }))
+  }
   const setAnimation = async (files) => {
     const [r] = await ingest(files.slice(0, 1), ['video'])
     if (r) sub('animation', { src: r.src, small: '', poster: r.poster })
@@ -177,7 +181,7 @@ export default function Admin() {
   }
 
   const pct = overall(c.phases)
-  const tabsList = [['animation', 'Animation'], ['render', 'Rendered look'], ['progress', 'Steps'], ['images', 'Images'], ['models', '3D models'], ['text', 'Text']]
+  const tabsList = [['animation', 'Animation'], ['render', 'Rendered look'], ['frames', 'Final frames'], ['progress', 'Steps'], ['images', 'Images'], ['models', '3D models'], ['text', 'Text']]
 
   return (
     <div className="ad">
@@ -237,6 +241,23 @@ export default function Admin() {
                   <div><img src={prev(c.render.before)} alt="" /><Uploader accept="image/*" label="Replace the preview frame" onFiles={setRender('before')} /></div>
                   <div><img src={prev(c.render.after)} alt="" /><Uploader accept="image/*" label="Replace the render" onFiles={setRender('after')} /></div>
                 </div>
+              </>
+            )}
+
+            {tab === 'frames' && (
+              <>
+                <div className="ad-head"><h2>Final frames</h2><span className="ad-meta">40:7 shape, in the order of the video</span></div>
+                <div className="ad-grid">
+                  <label className="wide">Title<input value={c.frames.title} onChange={(e) => sub('frames', { title: e.target.value })} /></label>
+                  <label className="wide">Text<input value={c.frames.text} onChange={(e) => sub('frames', { text: e.target.value })} /></label>
+                </div>
+                <Uploader accept="image/*" label="Add frames" onFiles={addFrames} />
+                <List items={c.frames.items} setItems={(items) => sub('frames', { items })} render={(g, up) => (
+                  <>
+                    <Thumb src={g.src} prev={prev} />
+                    <div className="grow ad-stack"><input value={g.title} onChange={(e) => up({ title: e.target.value })} placeholder="Title" /><input className="small" value={g.note} onChange={(e) => up({ note: e.target.value })} placeholder="Short note" /></div>
+                  </>
+                )} />
               </>
             )}
 

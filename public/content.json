@@ -60,23 +60,21 @@
    "note": "Center Vertical Stack, framed windows, neutral art"
   },
   {
+   "id": "couple",
+   "title": "The couple, finished",
+   "date": "2026-12-22",
+   "status": "done",
+   "weight": 5,
+   "note": "Natural look, natural motion"
+  },
+  {
    "id": "preview",
    "title": "Animation preview",
    "date": "2026-12-22",
    "status": "review",
    "weight": 15,
    "approval": true,
-   "note": "Ready above. Waiting for your approval."
-  },
-  {
-   "id": "couple",
-   "title": "Couple realism",
-   "date": "",
-   "status": "active",
-   "weight": 5,
-   "progress": 50,
-   "approval": true,
-   "note": "Making the couple look real."
+   "note": "The full camera move and timing. This is the only approval I need now."
   },
   {
    "id": "render",
@@ -84,8 +82,7 @@
    "date": "",
    "status": "next",
    "weight": 15,
-   "approval": true,
-   "note": "Every frame at full screen size, once the preview is approved."
+   "note": "Starts as soon as you approve the animation."
   },
   {
    "id": "final",
@@ -181,13 +178,13 @@
  "render": {
   "eyebrow": "From preview to render",
   "title": "This is just a *preview.*",
-  "text": "The animation above is here to check the camera and the timing. The rendered version will look something like this, with the couple on the sofa.",
+  "text": "The animation above is here to check the camera and the timing. Drag the slider to see the same frame rendered.",
   "before": "/media/animation/room-preview.webp",
-  "after": "/media/animation/room-render.webp",
+  "after": "/media/frames/2-4-full.webp",
   "timeframeLabel": "Rendered version",
   "timeframe": "",
   "timeframeEmpty": "Timeframe coming shortly",
-  "timeframeNote": "The full render starts once you approve the preview.",
+  "timeframeNote": "The full render starts once you approve the animation.",
   "changesTitle": "Any changes? Let me know.",
   "changesText": "Camera, timing, labels, anything. Now is the easiest time to change it."
  },
@@ -243,7 +240,7 @@
  "approvals": {
   "eyebrow": "What is left",
   "title": "We’re *almost there.*",
-  "text": "A few approvals and the video is ready for the booth."
+  "text": "Approve the animation and I’ll start the final render."
  },
  "achieved": {
   "eyebrow": "So far",
@@ -271,14 +268,77 @@
  "feedback": {
   "eyebrow": "Your turn",
   "title": "How does it *look?*",
-  "text": "Tell me what you love and what you would change.",
+  "text": "If the animation works for you, approve it here. If not, tell me what to change.",
   "chips": [
-   "Approved, go ahead",
-   "Love the camera move",
+   "Animation approved",
+   "Change the camera",
    "Change the timing",
    "Change the labels",
-   "A few notes on the room"
+   "I have a few notes"
   ],
   "help": "This copies your note, so you can paste it into our Upwork chat."
+ },
+ "frames": {
+  "eyebrow": "Final look",
+  "title": "Frames from the *final video.*",
+  "text": "Every shot, rendered. This is how the finished video will look on your screen.",
+  "items": [
+   {
+    "src": "/media/frames/1-1.webp",
+    "full": "/media/frames/1-1-full.webp",
+    "title": "Over Midtown",
+    "note": "The camera opens high above the city.",
+    "focus": 30
+   },
+   {
+    "src": "/media/frames/1-2.webp",
+    "full": "/media/frames/1-2-full.webp",
+    "title": "Reaching the Casoni Tower",
+    "note": "The skyline drops away and the tower takes over.",
+    "focus": 52
+   },
+   {
+    "src": "/media/frames/1-3.webp",
+    "full": "/media/frames/1-3-full.webp",
+    "title": "Into the grille",
+    "note": "Close to the glass, right before we go inside.",
+    "focus": 52
+   },
+   {
+    "src": "/media/frames/2-1.webp",
+    "full": "/media/frames/2-1-full.webp",
+    "title": "The unit comes out",
+    "note": "The Vertical Stack swings out of its wall opening.",
+    "focus": 52
+   },
+   {
+    "src": "/media/frames/2-2.webp",
+    "full": "/media/frames/2-2-full.webp",
+    "title": "The systems take off",
+    "note": "The unit opens and four systems fly out.",
+    "focus": 50
+   },
+   {
+    "src": "/media/frames/2-3.webp",
+    "full": "/media/frames/2-3-full.webp",
+    "title": "Four systems, one unit",
+    "note": "Each one lands with its label.",
+    "focus": 26
+   },
+   {
+    "src": "/media/frames/2-4.webp",
+    "full": "/media/frames/2-4-full.webp",
+    "title": "Everything back in place",
+    "note": "The door closes and the room is calm again.",
+    "focus": 12
+   },
+   {
+    "src": "/media/frames/2-5.webp",
+    "full": "/media/frames/2-5-full.webp",
+    "title": "Closing on the logo",
+    "note": "The room dims and your logo comes up.",
+    "focus": 50
+   }
+  ]
  }
 }
