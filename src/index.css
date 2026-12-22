@@ -256,3 +256,4 @@ h3{font-size:18px;letter-spacing:-.02em;line-height:1.25}
 .flat figcaption{flex-wrap:wrap;margin-top:10px}.flat figcaption>span:last-child{flex-basis:100%}
 .cards{padding-top:20px}
 @media(max-width:860px){.cards{padding-top:36px}.lb-m.pano{overflow-x:auto;width:100vw;padding:0 16px}.lb-m.pano img{max-width:none;height:42vh;width:auto}}
+#frames .head{position:relative;z-index:30}
