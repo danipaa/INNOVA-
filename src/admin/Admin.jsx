@@ -94,13 +94,11 @@ export default function Admin() {
   const [cfg, setCfg] = useState(null)
   const [c, setC] = useState(null)
   const [base, setBase] = useState('')
-  const [tab, setTab] = useState('latest')
+  const [tab, setTab] = useState('animation')
   const [pending, setPending] = useState({}) // repo path -> blob
   const [previews, setPreviews] = useState({}) // site src -> object url
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
-  const [alsoGallery, setAlso] = useState(true)
-  const [tagFor, setTagFor] = useState('Tower and city')
 
   useEffect(() => { document.title = 'Admin · Innova progress site' }, [])
   const prev = (src) => (src ? previews[src] || src : '')
@@ -113,7 +111,7 @@ export default function Admin() {
   if (!cfg) return <Login onIn={(cf, content) => { setCfg(cf); setC(content); setBase(JSON.stringify(content)) }} />
 
   const set = (patch) => setC((x) => ({ ...x, ...patch }))
-  const tags = [...new Set(['Room', 'Couple', 'Products', 'Tower and city', ...c.gallery.map((g) => g.tag)])]
+  const sub = (key, patch) => setC((x) => ({ ...x, [key]: { ...x[key], ...patch } }))
 
   const ingest = async (files, kinds) => {
     const out = []
@@ -138,29 +136,17 @@ export default function Admin() {
     return out
   }
 
-  const addLatest = async (files) => {
+  const addPicks = async (files) => {
     const got = await ingest(files, ['image', 'video'])
-    if (!got.length) return
-    const media = got.map((r) => (r.video
-      ? { type: 'video', src: r.src, poster: r.poster, caption: r.name, w: r.w, h: r.h }
-      : { type: 'image', src: r.src, caption: r.name, w: r.w, h: r.h }))
-    setC((x) => {
-      const n = { ...x, latest: { ...x.latest, media: [...x.latest.media, ...media] } }
-      if (alsoGallery) {
-        const d = x.latest.date || today()
-        n.gallery = [...got.filter((r) => !r.video).map((r) => ({ src: r.src, title: r.name, tag: tagFor, date: d, w: r.w, h: r.h })), ...x.gallery]
-        n.videos = [...got.filter((r) => r.video).map((r) => ({ src: r.src, poster: r.poster, title: r.name, date: d, w: r.w, h: r.h })), ...x.videos]
-      }
-      return n
-    })
+    setC((x) => ({ ...x, picks: { ...x.picks, items: [...got.map((r) => ({ src: r.src, poster: r.poster, title: r.name, w: r.w, h: r.h })), ...x.picks.items] } }))
   }
-  const addGallery = async (files) => {
-    const got = await ingest(files, ['image'])
-    setC((x) => ({ ...x, gallery: [...got.map((r) => ({ src: r.src, title: r.name, tag: tagFor, date: today(), w: r.w, h: r.h })), ...x.gallery] }))
+  const setAnimation = async (files) => {
+    const [r] = await ingest(files.slice(0, 1), ['video'])
+    if (r) sub('animation', { src: r.src, small: '', poster: r.poster })
   }
-  const addVideos = async (files) => {
-    const got = await ingest(files, ['video'])
-    setC((x) => ({ ...x, videos: [...got.map((r) => ({ src: r.src, poster: r.poster, title: r.name, date: today(), w: r.w, h: r.h })), ...x.videos] }))
+  const setRender = (key) => async (files) => {
+    const [r] = await ingest(files.slice(0, 1), ['image'])
+    if (r) sub('render', { [key]: r.src })
   }
 
   const addModels = async (files) => {
@@ -176,11 +162,6 @@ export default function Admin() {
     setC((x) => ({ ...x, models: [...(x.models || []), ...out] }))
   }
 
-  const newUpdate = () => {
-    if (!confirm('Start a new update? The current one is replaced at the top of the site. Its renders stay in Renders and Videos.')) return
-    set({ latest: { date: today(), title: 'New update', text: '', status: 'working', statusLabel: '', media: [] } })
-  }
-
   const publish = async () => {
     setBusy(true)
     try {
@@ -189,14 +170,14 @@ export default function Admin() {
       setStatus('Encoding files…')
       const b64 = await filesToB64(files)
       const content = { ...c, project: { ...c.project, lastUpdated: today() } }
-      await makeGh(cfg).publish(content, b64, `Site update ${today()}: ${content.latest.title}`, setStatus)
+      await makeGh(cfg).publish(content, b64, `Site update ${today()}`, setStatus)
       setC(content); setBase(JSON.stringify(content)); setPending({})
       setStatus('Published. The live site updates in about a minute.')
     } catch (e) { setStatus('Could not publish: ' + e.message) } finally { setBusy(false) }
   }
 
   const pct = overall(c.phases)
-  const tabsList = [['models', '3D preview'], ['latest', 'Latest update'], ['renders', 'Renders'], ['videos', 'Videos'], ['progress', 'Progress'], ['dates', 'Dates']]
+  const tabsList = [['animation', 'Animation'], ['render', 'Rendered look'], ['progress', 'Steps'], ['images', 'Images'], ['models', '3D models'], ['text', 'Text']]
 
   return (
     <div className="ad">
@@ -220,30 +201,54 @@ export default function Admin() {
       <main className="ad-main">
         <AnimatePresence mode="wait">
           <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-            {tab === 'latest' && (
+            {tab === 'animation' && (
               <>
-                <div className="ad-head"><h2>Latest update</h2><button className="ad-ghost" onClick={newUpdate}>Start a new update</button></div>
+                <div className="ad-head"><h2>Animation preview</h2><span className="ad-meta">MP4 (H.264), 40:7 shape, under 95 MB</span></div>
+                <div className="ad-now"><Thumb src={c.animation.src} poster={c.animation.poster} video prev={prev} /></div>
+                <Uploader accept="video/mp4,video/webm" label="Replace the animation" onFiles={setAnimation} />
                 <div className="ad-grid">
-                  <label>Title<input value={c.latest.title} onChange={(e) => set({ latest: { ...c.latest, title: e.target.value } })} /></label>
-                  <label>Date<input type="date" value={c.latest.date} onChange={(e) => set({ latest: { ...c.latest, date: e.target.value } })} /></label>
-                  <label>Revision name<input value={c.latest.statusLabel || ''} onChange={(e) => set({ latest: { ...c.latest, statusLabel: e.target.value } })} placeholder="Revision 03" /></label>
-                  <div className="ad-statusbox"><span>Status shown on the site</span>
-                    <div className="ad-seg big">
-                      {[['working', 'Working on it'], ['done', 'Done · for review'], ['approved', 'Approved']].map(([s, l]) => (
-                        <button key={s} className={(c.latest.status || 'working') === s ? 'on ' + s : ''} onClick={() => set({ latest: { ...c.latest, status: s } })}>{l}</button>
-                      ))}
-                    </div>
-                  </div>
-                  <label className="wide">One line (optional)<input value={c.latest.text} onChange={(e) => set({ latest: { ...c.latest, text: e.target.value } })} /></label>
+                  <label className="wide">Title (put *stars* around the italic words)<input value={c.animation.title} onChange={(e) => sub('animation', { title: e.target.value })} /></label>
+                  <label className="wide">Text<input value={c.animation.text} onChange={(e) => sub('animation', { text: e.target.value })} /></label>
+                  <label className="wide">Small facts, separated by commas<input value={c.animation.specs.join(', ')} onChange={(e) => sub('animation', { specs: e.target.value.split(/,\s*/) })} /></label>
                 </div>
-                <Uploader accept="image/*,video/mp4,video/webm,video/quicktime" label="Add images or videos" onFiles={addLatest}
-                  extra={<span className="ad-inline"><label className="ad-check"><input type="checkbox" checked={alsoGallery} onChange={(e) => setAlso(e.target.checked)} /> Also add to Renders / Videos as</label>
-                    <select value={tagFor} onChange={(e) => setTagFor(e.target.value)}>{tags.map((t) => <option key={t}>{t}</option>)}</select></span>} />
-                <List items={c.latest.media} setItems={(m) => set({ latest: { ...c.latest, media: m } })} render={(m, up) => (
+                <div className="ad-head"><h2 className="s">Chapters</h2><button className="ad-ghost" onClick={() => sub('animation', { chapters: [...c.animation.chapters, { t: 0, title: 'New chapter' }] })}>Add a chapter</button></div>
+                {c.animation.chapters.map((ch, i) => (
+                  <div className="ad-item flat" key={i}>
+                    <input className="grow" value={ch.title} onChange={(e) => sub('animation', { chapters: c.animation.chapters.map((x, k) => (k === i ? { ...x, title: e.target.value } : x)) })} />
+                    <label className="ad-weight">starts at<input type="number" step="0.1" min="0" value={ch.t} onChange={(e) => sub('animation', { chapters: c.animation.chapters.map((x, k) => (k === i ? { ...x, t: +e.target.value } : x)) })} />sec</label>
+                    <button className="ad-x" title="Remove" onClick={() => sub('animation', { chapters: c.animation.chapters.filter((_, k) => k !== i) })}>✕</button>
+                  </div>
+                ))}
+              </>
+            )}
+
+            {tab === 'render' && (
+              <>
+                <div className="ad-head"><h2>Rendered look</h2></div>
+                <div className="ad-grid">
+                  <label className="wide ad-key">Timeframe for the rendered version (leave empty to show “{c.render.timeframeEmpty}”)<input value={c.render.timeframe} onChange={(e) => sub('render', { timeframe: e.target.value })} placeholder="For example: Ready by December 28" /></label>
+                  <label className="wide">Note under the timeframe<input value={c.render.timeframeNote} onChange={(e) => sub('render', { timeframeNote: e.target.value })} /></label>
+                  <label className="wide">Title<input value={c.render.title} onChange={(e) => sub('render', { title: e.target.value })} /></label>
+                  <label className="wide">Text<textarea rows="2" value={c.render.text} onChange={(e) => sub('render', { text: e.target.value })} /></label>
+                  <label className="wide">Changes, title<input value={c.render.changesTitle} onChange={(e) => sub('render', { changesTitle: e.target.value })} /></label>
+                  <label className="wide">Changes, text<input value={c.render.changesText} onChange={(e) => sub('render', { changesText: e.target.value })} /></label>
+                </div>
+                <div className="ad-pair">
+                  <div><img src={prev(c.render.before)} alt="" /><Uploader accept="image/*" label="Replace the preview frame" onFiles={setRender('before')} /></div>
+                  <div><img src={prev(c.render.after)} alt="" /><Uploader accept="image/*" label="Replace the render" onFiles={setRender('after')} /></div>
+                </div>
+              </>
+            )}
+
+            {tab === 'images' && (
+              <>
+                <div className="ad-head"><h2>Images</h2><span className="ad-meta">A closer look · {c.picks.items.length} items</span></div>
+                <Uploader accept="image/*,video/mp4,video/webm" label="Add images or videos" onFiles={addPicks} />
+                <List items={c.picks.items} setItems={(items) => sub('picks', { items })} render={(g, up) => (
                   <>
-                    <Thumb src={m.src} poster={m.poster} video={m.type === 'video'} prev={prev} />
-                    <input className="grow" value={m.caption} onChange={(e) => up({ caption: e.target.value })} placeholder="Caption" />
-                    <span className="ad-meta">{m.type} · {m.w}×{m.h}</span>
+                    <Thumb src={g.src} poster={g.poster} video={!!g.poster} prev={prev} />
+                    <input className="grow" value={g.title} onChange={(e) => up({ title: e.target.value })} placeholder="Title" />
+                    <span className="ad-meta">{g.w}×{g.h}</span>
                   </>
                 )} />
               </>
@@ -264,71 +269,42 @@ export default function Admin() {
               </>
             )}
 
-            {tab === 'renders' && (
-              <>
-                <div className="ad-head"><h2>Renders</h2><span className="ad-meta">{c.gallery.length} images · wide panoramas show full width</span></div>
-                <Uploader accept="image/*" label="Add renders" onFiles={addGallery}
-                  extra={<span className="ad-inline">Section <select value={tagFor} onChange={(e) => setTagFor(e.target.value)}>{tags.map((t) => <option key={t}>{t}</option>)}</select></span>} />
-                <datalist id="tags">{tags.map((t) => <option key={t} value={t} />)}</datalist>
-                <List items={c.gallery} setItems={(g) => set({ gallery: g })} render={(g, up) => (
-                  <>
-                    <Thumb src={g.src} prev={prev} />
-                    <input className="grow" value={g.title} onChange={(e) => up({ title: e.target.value })} placeholder="Title" />
-                    <input className="tag" list="tags" value={g.tag} onChange={(e) => up({ tag: e.target.value })} />
-                    <input type="date" value={g.date} onChange={(e) => up({ date: e.target.value })} />
-                  </>
-                )} />
-              </>
-            )}
-
-            {tab === 'videos' && (
-              <>
-                <div className="ad-head"><h2>Videos</h2><span className="ad-meta">MP4 (H.264), under 95 MB each</span></div>
-                <Uploader accept="video/mp4,video/webm,video/quicktime" label="Add videos" onFiles={addVideos} />
-                <List items={c.videos} setItems={(v) => set({ videos: v })} render={(v, up) => (
-                  <>
-                    <Thumb src={v.src} poster={v.poster} video prev={prev} />
-                    <input className="grow" value={v.title} onChange={(e) => up({ title: e.target.value })} placeholder="Title" />
-                    <input type="date" value={v.date} onChange={(e) => up({ date: e.target.value })} />
-                  </>
-                )} />
-              </>
-            )}
-
             {tab === 'progress' && (
               <>
-                <div className="ad-head"><h2>Progress <span className="ad-big">{pct}%</span></h2>
-                  <button className="ad-ghost" onClick={() => set({ phases: [...c.phases, { id: 'p' + Date.now(), title: 'New step', date: today(), status: 'next', weight: 10 }] })}>Add a step</button></div>
-                <label className="ad-note">Written update (shown above the progress list)<textarea rows="3" value={c.progressNote || ''} onChange={(e) => set({ progressNote: e.target.value })} /></label>
+                <div className="ad-head"><h2>Steps <span className="ad-big">{pct}%</span></h2>
+                  <button className="ad-ghost" onClick={() => set({ phases: [...c.phases, { id: 'p' + Date.now(), title: 'New step', date: '', status: 'next', weight: 10 }] })}>Add a step</button></div>
+                <p className="ad-meta" style={{ marginBottom: 16, whiteSpace: 'normal' }}>Done steps show under “What we’ve achieved”. The rest show under “What is left”. Tick “approval” for steps Lisa has to approve: they make up the countdown number. Dates are optional.</p>
                 <List items={c.phases} k={(p) => p.id} setItems={(p) => set({ phases: p })} render={(p, up) => (
                   <>
                     <div className="grow ad-stack"><input value={p.title} onChange={(e) => up({ title: e.target.value })} /><input className="small" value={p.note || ''} onChange={(e) => up({ note: e.target.value })} placeholder="Short note (optional)" /></div>
                     <input type="date" value={p.date} onChange={(e) => up({ date: e.target.value })} />
                     <div className="ad-seg">
-                      {[['done', 'Done'], ['active', 'In progress'], ['next', 'Next']].map(([s, l]) => (
+                      {[['done', 'Done'], ['review', 'Needs approval'], ['active', 'In progress'], ['next', 'Next']].map(([s, l]) => (
                         <button key={s} className={p.status === s ? 'on' : ''} onClick={() => up({ status: s, progress: s === 'active' ? p.progress ?? 0 : undefined })}>{l}</button>
                       ))}
                     </div>
                     {p.status === 'active' && <label className="ad-range"><input type="range" min="0" max="100" step="5" value={p.progress || 0} onChange={(e) => up({ progress: +e.target.value })} />{p.progress || 0}%</label>}
+                    <label className="ad-check"><input type="checkbox" checked={!!p.approval} onChange={(e) => up({ approval: e.target.checked })} /> approval</label>
                     <label className="ad-weight" title="How big this step is compared to the others">size<input type="number" min="1" max="50" value={p.weight} onChange={(e) => up({ weight: Math.max(1, +e.target.value || 1) })} /></label>
                   </>
                 )} />
               </>
             )}
 
-            {tab === 'dates' && (
+            {tab === 'text' && (
               <>
-                <div className="ad-head"><h2>Dates</h2></div>
+                <div className="ad-head"><h2>Text</h2><span className="ad-meta">*stars* make words italic</span></div>
+                {[['approvals', 'What is left'], ['achieved', 'What we’ve achieved'], ['feedback', 'Feedback'], ['footer', 'Footer']].map(([k, l]) => (
+                  <div className="ad-grid" key={k}>
+                    <label className="wide">{l}, title<input value={c[k].title} onChange={(e) => sub(k, { title: e.target.value })} /></label>
+                    <label className="wide">{l}, text<input value={c[k].text ?? c[k].note} onChange={(e) => sub(k, k === 'footer' ? { note: e.target.value } : { text: e.target.value })} /></label>
+                  </div>
+                ))}
                 <div className="ad-grid">
-                  <label>First animation draft<input type="date" value={c.project.milestones.firstDraft} onChange={(e) => set({ project: { ...c.project, milestones: { ...c.project.milestones, firstDraft: e.target.value } } })} /></label>
-                  <label>Final video<input type="date" value={c.project.milestones.finalVideo} onChange={(e) => set({ project: { ...c.project, milestones: { ...c.project.milestones, finalVideo: e.target.value } } })} /></label>
-                  <label>Expo opens<input type="date" value={c.project.milestones.expo} onChange={(e) => set({ project: { ...c.project, milestones: { ...c.project.milestones, expo: e.target.value } } })} /></label>
-                </div>
-                <p className="ad-meta" style={{ marginTop: 18 }}>"Updated" on the site is set to today each time you publish.</p>
-                <div className="ad-head" style={{ marginTop: 40 }}><h2>Footer</h2></div>
-                <div className="ad-grid">
-                  <label className="wide">Thank-you line<input value={c.footer?.title || ''} onChange={(e) => set({ footer: { ...c.footer, title: e.target.value } })} /></label>
-                  <label className="wide">Note<textarea rows="3" value={c.footer?.note || ''} onChange={(e) => set({ footer: { ...c.footer, note: e.target.value } })} /></label>
+                  <label className="wide">Quick feedback buttons, separated by semicolons<input value={c.feedback.chips.join('; ')} onChange={(e) => sub('feedback', { chips: e.target.value.split(/;\s*/) })} /></label>
+                  {c.achieved.stats.map((x, i) => (
+                    <label key={i}>Number {i + 1}<span className="ad-two2"><input type="number" value={x.n} onChange={(e) => sub('achieved', { stats: c.achieved.stats.map((y, k) => (k === i ? { ...y, n: e.target.value } : y)) })} /><input value={x.l} onChange={(e) => sub('achieved', { stats: c.achieved.stats.map((y, k) => (k === i ? { ...y, l: e.target.value } : y)) })} /></span></label>
+                  ))}
                 </div>
               </>
             )}

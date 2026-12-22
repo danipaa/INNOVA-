@@ -5,100 +5,10 @@
   "event": "AHR Expo 2027",
   "screen": "40 × 7 ft LED wall",
   "artist": "Daniyal Murtaza",
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-22",
   "milestones": {
-   "firstDraft": "2026-12-22",
-   "finalVideo": "2027-01-05",
    "expo": "2027-01-25"
   }
- },
- "latest": {
-  "date": "2026-12-20",
-  "title": "Casoni Tower and the NYC skyline",
-  "text": "Built to the real 785 ft tower, inside the real Midtown skyline.",
-  "media": [
-   {
-    "type": "video",
-    "src": "/media/latest/casoni-360-rendered.mp4",
-    "caption": "Casoni Tower, 360° turnaround",
-    "w": 720,
-    "h": 1280,
-    "poster": "/media/latest/casoni-360-rendered.jpg"
-   },
-   {
-    "type": "image",
-    "src": "/media/latest/midtown-a.webp",
-    "caption": "Midtown skyline with the Empire State Building",
-    "w": 2800,
-    "h": 490
-   },
-   {
-    "type": "image",
-    "src": "/media/latest/casoni-sixth-avenue.webp",
-    "caption": "Casoni from Sixth Avenue",
-    "w": 1067,
-    "h": 1600
-   },
-   {
-    "type": "image",
-    "src": "/media/latest/site-d.webp",
-    "caption": "The site at Sixth Ave and West 37th St",
-    "w": 2800,
-    "h": 490
-   },
-   {
-    "type": "image",
-    "src": "/media/latest/casoni-arrival.webp",
-    "caption": "The podium and the arrival",
-    "w": 1280,
-    "h": 1600
-   },
-   {
-    "type": "image",
-    "src": "/media/latest/casoni-sky-terrace.webp",
-    "caption": "Sky terrace",
-    "w": 1600,
-    "h": 1200
-   },
-   {
-    "type": "image",
-    "src": "/media/latest/casoni-lantern.webp",
-    "caption": "The crown, lit",
-    "w": 1200,
-    "h": 1600
-   },
-   {
-    "type": "image",
-    "src": "/media/latest/sixth-avenue-b.webp",
-    "caption": "Looking down Sixth Avenue",
-    "w": 2800,
-    "h": 490
-   },
-   {
-    "type": "image",
-    "src": "/media/latest/upper-floor-c.webp",
-    "caption": "The view from an upper floor",
-    "w": 2800,
-    "h": 490
-   },
-   {
-    "type": "image",
-    "src": "/media/latest/casoni-south-return.webp",
-    "caption": "South side of the tower",
-    "w": 1200,
-    "h": 1600
-   },
-   {
-    "type": "video",
-    "src": "/media/latest/casoni-360-model.mp4",
-    "caption": "Model pass, 360° turnaround",
-    "w": 720,
-    "h": 1280,
-    "poster": "/media/latest/casoni-360-model.jpg"
-   }
-  ],
-  "status": "working",
-  "statusLabel": "Revision 03"
  },
  "phases": [
   {
@@ -106,294 +16,269 @@
    "title": "Kickoff and storyboard",
    "date": "2026-12-07",
    "status": "done",
-   "weight": 5
+   "weight": 5,
+   "note": "The story, the camera path and the loop"
   },
   {
    "id": "style",
-   "title": "Style frames and 3D product models",
+   "title": "Four products in 3D",
    "date": "2026-12-09",
    "status": "done",
-   "weight": 10
+   "weight": 10,
+   "note": "Fan coil, ERV, exhaust fan and outdoor unit"
   },
   {
    "id": "rev1",
-   "title": "Room, revision 01",
+   "title": "Room, first version",
    "date": "2026-12-15",
    "status": "done",
-   "weight": 10
+   "weight": 10,
+   "note": "Layout, couple and labels"
   },
   {
    "id": "rev2",
-   "title": "Room, revision 02",
+   "title": "Room, second round",
    "date": "2026-12-17",
    "status": "done",
-   "weight": 10
-  },
-  {
-   "id": "rev3",
-   "title": "Room, revision 03",
-   "date": "2026-12-21",
-   "status": "active",
    "weight": 10,
-   "progress": 40,
-   "note": "Couple, center Vertical Stack, framed windows, neutral art"
+   "note": "Upscale dining set and the NYC view"
   },
   {
    "id": "tower",
-   "title": "Casoni Tower, NYC skyline and drone shot",
+   "title": "Casoni Tower and Midtown",
    "date": "2026-12-20",
    "status": "done",
    "weight": 15,
-   "note": "Built from the architect's scheme and NYC city data"
+   "note": "785 ft, 70 stories, set in real NYC city data"
   },
   {
-   "id": "draft",
-   "title": "Animation, first draft",
+   "id": "rev3",
+   "title": "Room, third round",
+   "date": "2026-12-20",
+   "status": "done",
+   "weight": 10,
+   "note": "Center Vertical Stack, framed windows, neutral art"
+  },
+  {
+   "id": "preview",
+   "title": "Animation preview",
    "date": "2026-12-22",
-   "status": "next",
-   "weight": 20,
-   "note": "If everything is approved by then"
+   "status": "review",
+   "weight": 15,
+   "approval": true,
+   "note": "Ready above. Waiting for your approval."
   },
   {
-   "id": "review",
-   "title": "Your review and polish",
-   "date": "2026-12-31",
+   "id": "couple",
+   "title": "Couple realism",
+   "date": "",
+   "status": "active",
+   "weight": 5,
+   "progress": 50,
+   "approval": true,
+   "note": "Making the couple look real."
+  },
+  {
+   "id": "render",
+   "title": "Full render",
+   "date": "",
    "status": "next",
-   "weight": 10
+   "weight": 15,
+   "approval": true,
+   "note": "Every frame at full screen size, once the preview is approved."
   },
   {
    "id": "final",
    "title": "Final video delivery",
-   "date": "2027-01-05",
+   "date": "",
    "status": "next",
-   "weight": 10
-  }
- ],
- "gallery": [
-  {
-   "src": "/media/latest/midtown-a.webp",
-   "title": "Midtown skyline with the Empire State Building",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 2800,
-   "h": 490
-  },
-  {
-   "src": "/media/latest/site-d.webp",
-   "title": "The Casoni site at Sixth Ave and West 37th St",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 2800,
-   "h": 490
-  },
-  {
-   "src": "/media/latest/sixth-avenue-b.webp",
-   "title": "Looking down Sixth Avenue",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 2800,
-   "h": 490
-  },
-  {
-   "src": "/media/latest/upper-floor-c.webp",
-   "title": "The view from an upper floor",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 2800,
-   "h": 490
-  },
-  {
-   "src": "/media/img/room-rev3.webp",
-   "title": "Room with the NYC view",
-   "tag": "Room",
-   "date": "2026-12-17",
-   "w": 1754,
-   "h": 309
-  },
-  {
-   "src": "/media/img/room-rev2.webp",
-   "title": "Room, revision 02",
-   "tag": "Room",
-   "date": "2026-12-15",
-   "w": 2400,
-   "h": 420
-  },
-  {
-   "src": "/media/img/room-rev2-labels.webp",
-   "title": "Products breaking out, with labels",
-   "tag": "Products",
-   "date": "2026-12-15",
-   "w": 2400,
-   "h": 420
-  },
-  {
-   "src": "/media/img/room-3d.webp",
-   "title": "How the depth illusion works",
-   "tag": "Room",
-   "date": "2026-12-09",
-   "w": 1277,
-   "h": 390
-  },
-  {
-   "src": "/media/img/couple-closeup.webp",
-   "title": "The couple on the sofa",
-   "tag": "Couple",
-   "date": "2026-12-15",
-   "w": 1716,
-   "h": 854
-  },
-  {
-   "src": "/media/img/room-corner.webp",
-   "title": "Vertical Stack in its wall opening",
-   "tag": "Room",
-   "date": "2026-12-15",
-   "w": 1383,
-   "h": 758
-  },
-  {
-   "src": "/media/latest/casoni-sixth-avenue.webp",
-   "title": "Casoni from Sixth Avenue",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 1067,
-   "h": 1600
-  },
-  {
-   "src": "/media/latest/casoni-arrival.webp",
-   "title": "The podium and the arrival",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 1280,
-   "h": 1600
-  },
-  {
-   "src": "/media/latest/casoni-sky-terrace.webp",
-   "title": "Sky terrace",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 1600,
-   "h": 1200
-  },
-  {
-   "src": "/media/latest/casoni-lantern.webp",
-   "title": "The crown, lit",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "src": "/media/latest/casoni-south-return.webp",
-   "title": "South side of the tower",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 1200,
-   "h": 1600
-  },
-  {
-   "src": "/media/latest/casoni-golden-light.webp",
-   "title": "Casoni in golden light",
-   "tag": "Tower and city",
-   "date": "2026-12-20",
-   "w": 1000,
-   "h": 1600
-  },
-  {
-   "src": "/media/img/prod-fancoil.webp",
-   "title": "Indoor Fan Coil",
-   "tag": "Products",
-   "date": "2026-12-09",
-   "w": 891,
-   "h": 409
-  },
-  {
-   "src": "/media/img/prod-erv.webp",
-   "title": "ERV System",
-   "tag": "Products",
-   "date": "2026-12-09",
-   "w": 850,
-   "h": 463
-  },
-  {
-   "src": "/media/img/prod-exhaust.webp",
-   "title": "Bathroom Exhaust Fan",
-   "tag": "Products",
-   "date": "2026-12-09",
-   "w": 839,
-   "h": 492
-  },
-  {
-   "src": "/media/img/prod-outdoor.webp",
-   "title": "Outdoor Unit",
-   "tag": "Products",
-   "date": "2026-12-09",
-   "w": 515,
-   "h": 649
-  }
- ],
- "videos": [
-  {
-   "src": "/media/latest/casoni-360-rendered.mp4",
-   "poster": "/media/latest/casoni-360-rendered.jpg",
-   "title": "Casoni Tower, 360° turnaround",
-   "date": "2026-12-20",
-   "w": 720,
-   "h": 1280
-  },
-  {
-   "src": "/media/latest/casoni-360-model.mp4",
-   "poster": "/media/latest/casoni-360-model.jpg",
-   "title": "Casoni Tower, model pass",
-   "date": "2026-12-20",
-   "w": 720,
-   "h": 1280
-  },
-  {
-   "src": "/media/video/couple-animation-preview.mp4",
-   "poster": "/media/video/couple-animation-preview.jpg",
-   "title": "Couple animation preview",
-   "date": "2026-12-15",
-   "w": 668,
-   "h": 462
+   "weight": 5,
+   "note": "The finished loop, ready for your booth."
   }
  ],
  "models": [
   {
    "src": "/media/models/fancoil.glb",
    "title": "Indoor Fan Coil",
-   "group": "Products"
+   "group": "Products",
+   "orbit": "35deg 72deg 72%"
   },
   {
    "src": "/media/models/erv.glb",
    "title": "ERV System",
-   "group": "Products"
+   "group": "Products",
+   "orbit": "35deg 72deg 72%"
   },
   {
    "src": "/media/models/exhaustfan.glb",
    "title": "Bathroom Exhaust Fan",
-   "group": "Products"
+   "group": "Products",
+   "orbit": "35deg 72deg 90%"
   },
   {
    "src": "/media/models/outdoorunit.glb",
    "title": "Outdoor Unit",
-   "group": "Products"
+   "group": "Products",
+   "orbit": "35deg 74deg 98%"
   },
   {
-   "src": "/media/models/casoni.glb",
+   "src": "/media/models/casoni-color.glb",
    "title": "Casoni Tower",
    "group": "Casoni Tower",
-   "orbit": "auto 82deg auto"
+   "orbit": "30deg 80deg 101%"
   },
   {
-   "src": "/media/models/nyc-skyline.glb",
-   "title": "Midtown skyline with the Casoni Tower",
+   "src": "/media/models/midtown-color.glb",
+   "title": "Midtown with the Casoni Tower",
    "group": "NYC Skyline",
-   "orbit": "auto 62deg 60%"
+   "orbit": "30deg 64deg 42%",
+   "exposure": 0.95
   }
  ],
- "progressNote": "The Casoni Tower and the Midtown skyline are built. I'm now finishing room revision 03 from your Dec 17 notes. Once you approve it, I'll send the first animation draft.",
  "footer": {
   "title": "Thank you, Lisa.",
-  "note": "Thanks for following along. This page updates as the work moves. To check the latest work at any time, open this same link and look at Recent renders near the top."
+  "note": "This page updates as the work moves. Open the same link any time to see the latest."
+ },
+ "animation": {
+  "eyebrow": "Animation preview",
+  "title": "The full camera move, *start to finish.*",
+  "text": "Both shots in one video, in the exact format of your 40 × 7 ft screen.",
+  "src": "/media/animation/preview.mp4",
+  "small": "/media/animation/preview-small.mp4",
+  "poster": "/media/animation/preview-poster.jpg",
+  "specs": [
+   "4880 × 854",
+   "23 seconds",
+   "30 fps"
+  ],
+  "chapters": [
+   {
+    "t": 0,
+    "title": "Over Midtown"
+   },
+   {
+    "t": 6.2,
+    "title": "Casoni Tower"
+   },
+   {
+    "t": 8.2,
+    "title": "Into the room"
+   },
+   {
+    "t": 9.2,
+    "title": "Vertical Stack"
+   },
+   {
+    "t": 14,
+    "title": "Four systems"
+   },
+   {
+    "t": 18.2,
+    "title": "Back in place"
+   }
+  ]
+ },
+ "render": {
+  "eyebrow": "From preview to render",
+  "title": "This is just a *preview.*",
+  "text": "The animation above is here to check the camera and the timing. The rendered version will look something like this, with the couple on the sofa.",
+  "before": "/media/animation/room-preview.webp",
+  "after": "/media/animation/room-render.webp",
+  "timeframeLabel": "Rendered version",
+  "timeframe": "",
+  "timeframeEmpty": "Timeframe coming shortly",
+  "timeframeNote": "The full render starts once you approve the preview.",
+  "changesTitle": "Any changes? Let me know.",
+  "changesText": "Camera, timing, labels, anything. Now is the easiest time to change it."
+ },
+ "picks": {
+  "eyebrow": "Selected work",
+  "title": "A closer *look.*",
+  "items": [
+   {
+    "src": "/media/picks/casoni-golden.webp",
+    "title": "Casoni Tower, golden light",
+    "w": 920,
+    "h": 1800
+   },
+   {
+    "src": "/media/picks/casoni-street.webp",
+    "title": "From the street",
+    "w": 1800,
+    "h": 805
+   },
+   {
+    "src": "/media/picks/casoni-glass.webp",
+    "title": "Glass and grilles, up close",
+    "w": 1800,
+    "h": 798
+   },
+   {
+    "src": "/media/latest/casoni-360-rendered.mp4",
+    "poster": "/media/latest/casoni-360-rendered.jpg",
+    "title": "360° turnaround",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "/media/picks/midtown-model.webp",
+    "title": "Midtown, 3D city model",
+    "w": 1800,
+    "h": 808
+   },
+   {
+    "src": "/media/latest/casoni-sky-terrace.webp",
+    "title": "Sky terrace",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "src": "/media/latest/midtown-a.webp",
+    "title": "Midtown skyline",
+    "w": 2800,
+    "h": 490
+   }
+  ]
+ },
+ "approvals": {
+  "eyebrow": "What is left",
+  "title": "We’re *almost there.*",
+  "text": "A few approvals and the video is ready for the booth."
+ },
+ "achieved": {
+  "eyebrow": "So far",
+  "title": "What we’ve *achieved.*",
+  "text": "Everything finished since we started.",
+  "stats": [
+   {
+    "n": 4,
+    "l": "products in 3D"
+   },
+   {
+    "n": 70,
+    "l": "story tower, modeled"
+   },
+   {
+    "n": 3,
+    "l": "rounds on the room"
+   },
+   {
+    "n": 23,
+    "l": "seconds of animation"
+   }
+  ]
+ },
+ "feedback": {
+  "eyebrow": "Your turn",
+  "title": "How does it *look?*",
+  "text": "Tell me what you love and what you would change.",
+  "chips": [
+   "Approved, go ahead",
+   "Love the camera move",
+   "Change the timing",
+   "Change the labels",
+   "A few notes on the room"
+  ],
+  "help": "This copies your note, so you can paste it into our Upwork chat."
  }
 }

@@ -82,3 +82,13 @@
 .ad-seg button.on.done{background:var(--cream,#efdfc2);color:#16120d}
 .ad-seg button.on.approved{background:#3ddc6f;color:#06140a}
 @media(max-width:700px){.ad-statusbox{grid-column:auto}}
+
+.ad{font-size:14px}
+.ad-head h2{font-size:26px}.ad-head h2.s{font-size:19px}
+.ad-now .ad-thumb{width:100%;height:auto;aspect-ratio:40/7;margin-bottom:12px}
+.ad-key{color:var(--cream)!important}
+.ad-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.ad-pair img{width:100%;border-radius:10px;margin-bottom:10px}
+.ad-item.flat{margin-bottom:8px}
+.ad-two2{display:grid;grid-template-columns:80px 1fr;gap:8px}
+@media(max-width:700px){.ad-pair{grid-template-columns:1fr}}

@@ -25,6 +25,7 @@ export default function Cursor() {
     const move = (e) => { lx = e.clientX; ly = e.clientY; x.set(lx); y.set(ly); setHidden(false); pick(e.target) }
     const scroll = () => { if (lx >= 0) { const t = document.elementFromPoint(lx, ly); if (t) pick(t) } }
     addEventListener('scroll', scroll, { passive: true })
+    addEventListener('cursor-refresh', scroll)
     const dn = () => setDown(true), up = () => setDown(false)
     const leave = () => setHidden(true)
     addEventListener('pointermove', move, { passive: true })
@@ -34,6 +35,7 @@ export default function Cursor() {
     return () => {
       removeEventListener('pointermove', move)
       removeEventListener('scroll', scroll)
+      removeEventListener('cursor-refresh', scroll)
       removeEventListener('pointerdown', dn)
       removeEventListener('pointerup', up)
       document.documentElement.removeEventListener('pointerleave', leave)
@@ -42,7 +44,7 @@ export default function Cursor() {
   }, [on])
 
   if (!on) return null
-  const base = mode.m === 'media' ? 1 : mode.m === 'link' ? 0.42 : 0.11
+  const base = mode.m === 'media' ? 1 : mode.m === "link" ? 0.46 : 0.13
   return (
     <motion.div
       className={"cursor" + (mode.m === "media" ? "" : " blend")}
