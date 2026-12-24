@@ -181,7 +181,7 @@ export default function Admin() {
   }
 
   const pct = overall(c.phases)
-  const tabsList = [['animation', 'Animation'], ['render', 'Rendered look'], ['frames', 'Final frames'], ['progress', 'Steps'], ['images', 'Images'], ['models', '3D models'], ['text', 'Text']]
+  const tabsList = [['animation', 'Animation'], ['render', 'Room color'], ['frames', 'Final frames'], ['progress', 'Steps'], ['images', 'Images'], ['models', '3D models'], ['text', 'Text']]
 
   return (
     <div className="ad">
@@ -228,9 +228,9 @@ export default function Admin() {
 
             {tab === 'render' && (
               <>
-                <div className="ad-head"><h2>Rendered look</h2></div>
+                <div className="ad-head"><h2>Room color</h2></div>
                 <div className="ad-grid">
-                  <label className="wide ad-key">Timeframe for the rendered version (leave empty to show “{c.render.timeframeEmpty}”)<input value={c.render.timeframe} onChange={(e) => sub('render', { timeframe: e.target.value })} placeholder="For example: Ready by December 28" /></label>
+                  <label className="wide ad-key">Timeframe for the final render (leave empty to show “{c.render.timeframeEmpty}”)<input value={c.render.timeframe} onChange={(e) => sub('render', { timeframe: e.target.value })} placeholder="For example: Ready by December 28" /></label>
                   <label className="wide">Note under the timeframe<input value={c.render.timeframeNote} onChange={(e) => sub('render', { timeframeNote: e.target.value })} /></label>
                   <label className="wide">Title<input value={c.render.title} onChange={(e) => sub('render', { title: e.target.value })} /></label>
                   <label className="wide">Text<textarea rows="2" value={c.render.text} onChange={(e) => sub('render', { text: e.target.value })} /></label>
@@ -238,8 +238,8 @@ export default function Admin() {
                   <label className="wide">Changes, text<input value={c.render.changesText} onChange={(e) => sub('render', { changesText: e.target.value })} /></label>
                 </div>
                 <div className="ad-pair">
-                  <div><img src={prev(c.render.before)} alt="" /><Uploader accept="image/*" label="Replace the preview frame" onFiles={setRender('before')} /></div>
-                  <div><img src={prev(c.render.after)} alt="" /><Uploader accept="image/*" label="Replace the render" onFiles={setRender('after')} /></div>
+                  <div><img src={prev(c.render.before)} alt="" /><Uploader accept="image/*" label="Replace the before image" onFiles={setRender('before')} /></div>
+                  <div><img src={prev(c.render.after)} alt="" /><Uploader accept="image/*" label="Replace the after image" onFiles={setRender('after')} /></div>
                 </div>
               </>
             )}
@@ -315,6 +315,14 @@ export default function Admin() {
             {tab === 'text' && (
               <>
                 <div className="ad-head"><h2>Text</h2><span className="ad-meta">*stars* make words italic</span></div>
+                {c.fixes && (
+                  <div className="ad-grid">
+                    <label className="wide">Notes done, title<input value={c.fixes.title} onChange={(e) => sub('fixes', { title: e.target.value })} /></label>
+                    {c.fixes.items.map((x, i) => ['title', 'text'].map((f) => (
+                      <label className="wide" key={i + f}>Note {i + 1}, {f}<input value={x[f]} onChange={(e) => sub('fixes', { items: c.fixes.items.map((y, k) => (k === i ? { ...y, [f]: e.target.value } : y)) })} /></label>
+                    )))}
+                  </div>
+                )}
                 {[['approvals', 'What is left'], ['achieved', 'What we’ve achieved'], ['feedback', 'Feedback'], ['footer', 'Footer']].map(([k, l]) => (
                   <div className="ad-grid" key={k}>
                     <label className="wide">{l}, title<input value={c[k].title} onChange={(e) => sub(k, { title: e.target.value })} /></label>

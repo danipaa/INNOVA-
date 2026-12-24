@@ -25,7 +25,7 @@ const link = (id) => ({ href: '#' + id, onClick: (e) => { e.preventDefault(); go
 const Eyebrow = ({ children }) => <motion.div className="mono eyebrow" {...rise()}><span className="rdot" />{children}</motion.div>
 
 /* ---------- nav ---------- */
-const LINKS = [['preview', '3D Preview'], ['animation', 'Animation'], ['render', 'Render'], ['frames', 'Final frames'], ['next', 'Next steps'], ['feedback', 'Feedback']]
+const LINKS = [['preview', '3D Preview'], ['animation', 'Animation'], ['render', 'Room color'], ['frames', 'Final frames'], ['next', 'Next steps'], ['feedback', 'Feedback']]
 function Nav({ pct }) {
   const [on, setOn] = useState('preview')
   const { scrollYProgress } = useScroll()
@@ -271,15 +271,30 @@ function Compare({ r, open }) {
       <div className="cmp" ref={box} data-cursor="DRAG"
         onPointerDown={(e) => { intro.current?.stop(); e.currentTarget.setPointerCapture(e.pointerId); at(e) }}
         onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) at(e) }}>
-        <img src={r.before} alt="The room in the animation preview" draggable="false" />
-        <motion.img src={r.after} alt="The room, fully rendered" draggable="false" style={{ clipPath: clip }} />
-        <motion.span className="tag l mono" style={{ opacity: la }}>Preview</motion.span>
-        <motion.span className="tag r mono" style={{ opacity: ra }}>Rendered</motion.span>
-        <motion.span className="handle" style={{ left }}><b tabIndex={0} role="slider" aria-label="Compare preview and render" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}
+        <img src={r.before} alt={"The room, " + (r.beforeLabel || "preview").toLowerCase()} draggable="false" />
+        <motion.img src={r.after} alt={"The room, " + (r.afterLabel || "rendered").toLowerCase()} draggable="false" style={{ clipPath: clip }} />
+        <motion.span className="tag l mono" style={{ opacity: la }}>{r.beforeLabel || 'Preview'}</motion.span>
+        <motion.span className="tag r mono" style={{ opacity: ra }}>{r.afterLabel || 'Rendered'}</motion.span>
+        <motion.span className="handle" style={{ left }}><b tabIndex={0} role="slider" aria-label="Compare before and after" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}
           onKeyDown={(e) => { const d = e.key === 'ArrowLeft' ? -5 : e.key === 'ArrowRight' ? 5 : 0; if (d) { e.preventDefault(); intro.current?.stop(); pos.set(Math.max(0, Math.min(100, pos.get() + d))) } }}>↔</b></motion.span>
       </div>
-      <button className="cmp-open" onClick={() => open([{ src: r.after, title: 'The room, rendered', pano: true }], 0)}>Open the render full size ↗</button>
+      <button className="cmp-open" onClick={() => open([{ src: r.after, title: 'The room, ' + (r.afterLabel || 'rendered').toLowerCase(), pano: true }], 0)}>Open full size ↗</button>
     </motion.div>
+  )
+}
+function Fixes({ f }) {
+  return (
+    <section className="fixes wrap" id="notes">
+      <div className="head"><div><Eyebrow>{f.eyebrow}</Eyebrow><Title text={f.title} /></div></div>
+      <div className="fx-grid">
+        {f.items.map((x, k) => (
+          <Card key={x.title} className="fx" {...rise(0.07 * k)}>
+            <motion.svg viewBox="0 0 24 24" aria-hidden="true" initial="h" whileInView="s" viewport={{ once: true, amount: 0.8 }}><motion.path d="M5 12.5l4.6 4.6L19 7.6" variants={{ h: { pathLength: 0 }, s: { pathLength: 1 } }} transition={{ duration: 0.6, delay: 0.25 + 0.12 * k, ease }} /></motion.svg>
+            <h3>{x.title}</h3><p>{x.text}</p>
+          </Card>
+        ))}
+      </div>
+    </section>
   )
 }
 function Render({ r, open }) {
@@ -570,6 +585,7 @@ export default function App() {
       <main>
         <Preview models={c.models || []} />
         <Animation a={c.animation} />
+        {c.fixes?.items.length > 0 && <Fixes f={c.fixes} />}
         <Render r={c.render} open={open} />
         {c.frames?.items.length > 0 && <Frames f={c.frames} open={open} />}
         <Before r={c.render} />
