@@ -92,3 +92,7 @@
 .ad-item.flat{margin-bottom:8px}
 .ad-two2{display:grid;grid-template-columns:80px 1fr;gap:8px}
 @media(max-width:700px){.ad-pair{grid-template-columns:1fr}}
+
+.ad-pair.tall{max-width:560px}.ad-pair.tall img,.ad-none{aspect-ratio:4/5;width:100%;object-fit:cover}
+.ad-none{display:grid;place-items:center;border:1px dashed currentColor;border-radius:12px;opacity:.5;font-size:13px}
+.ad-show{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;grid-column:1/-1}

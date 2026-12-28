@@ -70,6 +70,11 @@ function Uploader({ accept, label, onFiles, extra }) {
   )
 }
 
+function Swap({ onFiles, accept = 'image/*', label = 'Replace image' }) {
+  const ref = useRef(null)
+  return <><button type="button" className="ad-ghost" onClick={() => ref.current.click()}>{label}</button><input ref={ref} type="file" hidden accept={accept} onChange={(e) => { onFiles([...e.target.files]); e.target.value = '' }} /></>
+}
+
 function Row({ it, items, setItems, render, i }) {
   const ctl = useDragControls()
   return (
@@ -124,7 +129,7 @@ export default function Admin() {
         if (!isVid && !kinds.includes('image')) continue
         if (isVid && f.size > 95e6) { alert(`${f.name} is ${(f.size / 1e6).toFixed(0)} MB. GitHub takes up to 95 MB per file. Export it smaller (1080p H.264) and try again.`); continue }
         setStatus(`Preparing ${f.name}…`)
-        const r = isVid ? await prepVideo(f) : await prepImage(f)
+        const r = isVid ? await prepVideo(f) : await prepImage(f, 3600)
         const pv = {}; const pd = {}
         r.files.forEach((x) => { pd[x.path] = x.blob })
         pv[r.src] = URL.createObjectURL(isVid ? f : r.blob)
@@ -148,6 +153,20 @@ export default function Admin() {
     const [r] = await ingest(files.slice(0, 1), ['video'])
     if (r) sub('animation', { src: r.src, small: '', poster: r.poster })
   }
+  // swap one image in a list and keep its title, note and place
+  const swap = (key, i, field = 'src') => async (files) => {
+    const [r] = await ingest(files.slice(0, 1), key === 'picks' ? ['image', 'video'] : ['image'])
+    if (!r) return
+    setC((x) => ({ ...x, [key]: { ...x[key], items: x[key].items.map((y, k) => {
+      if (k !== i) return y
+      if (key === 'couple') return { ...y, [field]: r.src }
+      const n = { ...y, src: r.src }
+      if (key === 'frames') delete n.full
+      if (key === 'picks') { n.w = r.w; n.h = r.h; if (r.poster) n.poster = r.poster; else delete n.poster }
+      return n
+    }) } }))
+  }
+  const setPoster = async (files) => { const [r] = await ingest(files.slice(0, 1), ['image']); if (r) sub('animation', { poster: r.src }) }
   const setRender = (key) => async (files) => {
     const [r] = await ingest(files.slice(0, 1), ['image'])
     if (r) sub('render', { [key]: r.src })
@@ -181,7 +200,7 @@ export default function Admin() {
   }
 
   const pct = overall(c.phases)
-  const tabsList = [['animation', 'Animation'], ['render', 'Room color'], ['frames', 'Final frames'], ['progress', 'Steps'], ['images', 'Images'], ['models', '3D models'], ['text', 'Text']]
+  const tabsList = [['animation', 'Animation'], ['couple', 'Couple'], ['render', 'Room color'], ['frames', 'Final frames'], ['progress', 'Steps'], ['images', 'Images'], ['models', '3D models'], ['text', 'Text']]
 
   return (
     <div className="ad">
@@ -207,9 +226,9 @@ export default function Admin() {
           <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
             {tab === 'animation' && (
               <>
-                <div className="ad-head"><h2>Animation preview</h2><span className="ad-meta">MP4 (H.264), 40:7 shape, under 95 MB</span></div>
+                <div className="ad-head"><h2>Animation preview</h2><span className="ad-meta">MP4 (H.264), 40:7 shape, best under 50 MB</span></div>
                 <div className="ad-now"><Thumb src={c.animation.src} poster={c.animation.poster} video prev={prev} /></div>
-                <Uploader accept="video/mp4,video/webm" label="Replace the animation" onFiles={setAnimation} />
+                <Uploader accept="video/mp4,video/webm" label="Replace the animation" onFiles={setAnimation} extra={<Swap label="Change only the cover image" onFiles={setPoster} />} />
                 <div className="ad-grid">
                   <label className="wide">Title (put *stars* around the italic words)<input value={c.animation.title} onChange={(e) => sub('animation', { title: e.target.value })} /></label>
                   <label className="wide">Text<input value={c.animation.text} onChange={(e) => sub('animation', { text: e.target.value })} /></label>
@@ -223,6 +242,26 @@ export default function Admin() {
                     <button className="ad-x" title="Remove" onClick={() => sub('animation', { chapters: c.animation.chapters.filter((_, k) => k !== i) })}>✕</button>
                   </div>
                 ))}
+              </>
+            )}
+
+            {tab === 'couple' && c.couple && (
+              <>
+                <div className="ad-head"><h2>The couple</h2><span className="ad-meta">Portrait images, 4:5. Same crop for before and after</span></div>
+                <p className="ad-meta" style={{ marginBottom: 16, whiteSpace: 'normal' }}>{c.couple.items.some((x) => x.before && x.after) ? 'This section is on the site.' : 'This section is hidden until you add at least one “after” image.'}</p>
+                {c.couple.items.map((x, i) => (
+                  <div key={i}>
+                    <div className="ad-grid"><label className="wide">Name<input value={x.name} onChange={(e) => sub('couple', { items: c.couple.items.map((y, k) => (k === i ? { ...y, name: e.target.value } : y)) })} /></label></div>
+                    <div className="ad-pair tall">
+                      <div><img src={prev(x.before)} alt="" /><Uploader accept="image/*" label={x.name + ', before'} onFiles={swap('couple', i, 'before')} /></div>
+                      <div>{x.after ? <img src={prev(x.after)} alt="" /> : <div className="ad-none">No after image yet</div>}<Uploader accept="image/*" label={x.name + ', after'} onFiles={swap('couple', i, 'after')} /></div>
+                    </div>
+                  </div>
+                ))}
+                <div className="ad-grid">
+                  <label className="wide">Title<input value={c.couple.title} onChange={(e) => sub('couple', { title: e.target.value })} /></label>
+                  <label className="wide">Text<input value={c.couple.text} onChange={(e) => sub('couple', { text: e.target.value })} /></label>
+                </div>
               </>
             )}
 
@@ -252,10 +291,11 @@ export default function Admin() {
                   <label className="wide">Text<input value={c.frames.text} onChange={(e) => sub('frames', { text: e.target.value })} /></label>
                 </div>
                 <Uploader accept="image/*" label="Add frames" onFiles={addFrames} />
-                <List items={c.frames.items} setItems={(items) => sub('frames', { items })} render={(g, up) => (
+                <List items={c.frames.items} setItems={(items) => sub('frames', { items })} render={(g, up, i) => (
                   <>
                     <Thumb src={g.src} prev={prev} />
                     <div className="grow ad-stack"><input value={g.title} onChange={(e) => up({ title: e.target.value })} placeholder="Title" /><input className="small" value={g.note} onChange={(e) => up({ note: e.target.value })} placeholder="Short note" /></div>
+                    <Swap onFiles={swap('frames', i)} />
                   </>
                 )} />
               </>
@@ -265,11 +305,11 @@ export default function Admin() {
               <>
                 <div className="ad-head"><h2>Images</h2><span className="ad-meta">A closer look · {c.picks.items.length} items</span></div>
                 <Uploader accept="image/*,video/mp4,video/webm" label="Add images or videos" onFiles={addPicks} />
-                <List items={c.picks.items} setItems={(items) => sub('picks', { items })} render={(g, up) => (
+                <List items={c.picks.items} setItems={(items) => sub('picks', { items })} render={(g, up, i) => (
                   <>
                     <Thumb src={g.src} poster={g.poster} video={!!g.poster} prev={prev} />
                     <input className="grow" value={g.title} onChange={(e) => up({ title: e.target.value })} placeholder="Title" />
-                    <span className="ad-meta">{g.w}×{g.h}</span>
+                    <Swap accept="image/*,video/mp4" label="Replace" onFiles={swap('picks', i)} />
                   </>
                 )} />
               </>
@@ -315,6 +355,10 @@ export default function Admin() {
             {tab === 'text' && (
               <>
                 <div className="ad-head"><h2>Text</h2><span className="ad-meta">*stars* make words italic</span></div>
+                <div className="ad-grid"><div className="wide ad-show"><b>Show on the site</b>
+                  {[['fixes', 'Notes done'], ['couple', 'Couple'], ['render', 'Room color'], ['frames', 'Final frames'], ['picks', 'Images']].map(([k, l]) => (
+                    <label className="ad-check" key={k}><input type="checkbox" checked={!c.hidden?.[k]} onChange={(e) => set({ hidden: { ...c.hidden, [k]: !e.target.checked } })} /> {l}</label>
+                  ))}</div></div>
                 {c.fixes && (
                   <div className="ad-grid">
                     <label className="wide">Notes done, title<input value={c.fixes.title} onChange={(e) => sub('fixes', { title: e.target.value })} /></label>

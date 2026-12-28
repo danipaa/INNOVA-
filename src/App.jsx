@@ -252,7 +252,7 @@ function Animation({ a }) {
 }
 
 /* ---------- preview against render ---------- */
-function Compare({ r, open }) {
+function Compare({ r, open, what = "The room", tall }) {
   const box = useRef(null)
   const inView = useInView(box, { once: true, amount: 0.7 })
   const pos = useMotionValue(96)
@@ -268,17 +268,17 @@ function Compare({ r, open }) {
   const at = (e) => { const b = box.current.getBoundingClientRect(); pos.set(Math.max(0, Math.min(100, ((e.clientX - b.left) / b.width) * 100))) }
   return (
     <motion.div className="cmp-wrap" initial={{ opacity: 0, clipPath: 'inset(0 12% 0 12% round 26px)' }} whileInView={{ opacity: 1, clipPath: 'inset(0 0% 0 0% round 26px)' }} viewport={{ once: true, margin: '-10% 0px' }} transition={{ duration: 1.2, ease }}>
-      <div className="cmp" ref={box} data-cursor="DRAG"
+      <div className={"cmp" + (tall ? " tall" : "")} ref={box} data-cursor="DRAG"
         onPointerDown={(e) => { intro.current?.stop(); e.currentTarget.setPointerCapture(e.pointerId); at(e) }}
         onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) at(e) }}>
-        <img src={r.before} alt={"The room, " + (r.beforeLabel || "preview").toLowerCase()} draggable="false" />
-        <motion.img src={r.after} alt={"The room, " + (r.afterLabel || "rendered").toLowerCase()} draggable="false" style={{ clipPath: clip }} />
+        <img src={r.before} alt={what + ", " + (r.beforeLabel || "preview").toLowerCase()} draggable="false" />
+        <motion.img src={r.after} alt={what + ", " + (r.afterLabel || "rendered").toLowerCase()} draggable="false" style={{ clipPath: clip }} />
         <motion.span className="tag l mono" style={{ opacity: la }}>{r.beforeLabel || 'Preview'}</motion.span>
         <motion.span className="tag r mono" style={{ opacity: ra }}>{r.afterLabel || 'Rendered'}</motion.span>
         <motion.span className="handle" style={{ left }}><b tabIndex={0} role="slider" aria-label="Compare before and after" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}
           onKeyDown={(e) => { const d = e.key === 'ArrowLeft' ? -5 : e.key === 'ArrowRight' ? 5 : 0; if (d) { e.preventDefault(); intro.current?.stop(); pos.set(Math.max(0, Math.min(100, pos.get() + d))) } }}>↔</b></motion.span>
       </div>
-      <button className="cmp-open" onClick={() => open([{ src: r.after, title: 'The room, ' + (r.afterLabel || 'rendered').toLowerCase(), pano: true }], 0)}>Open full size ↗</button>
+      <button className="cmp-open" onClick={() => open([{ src: r.after, title: what + ', ' + (r.afterLabel || 'rendered').toLowerCase(), pano: !tall }], 0)}>Open full size ↗</button>
     </motion.div>
   )
 }
@@ -325,6 +325,21 @@ function Frame({ f, k, n, p, gap, onOpen, go }) {
       </button>
       <motion.figcaption style={{ opacity: cap }}><span className="mono">{pad(k + 1)} / {pad(n)}</span><b>{f.title}</b><span>{f.note}</span></motion.figcaption>
     </motion.figure>
+  )
+}
+function Couple({ c, open }) {
+  const items = c.items.filter((x) => x.before && x.after)
+  return (
+    <section className="sec" id="couple">
+      <div className="wrap">
+        <div className="head"><div><Eyebrow>{c.eyebrow}</Eyebrow><Title text={c.title} /></div><motion.p className="side" {...rise(0.1)}>{c.text}</motion.p></div>
+        <div className={'cp' + (items.length === 1 ? ' one' : '')}>
+          {items.map((x, k) => (
+            <figure key={k}><Compare r={{ ...x, beforeLabel: c.beforeLabel, afterLabel: c.afterLabel }} what={x.name} tall open={open} /><figcaption>{x.name}</figcaption></figure>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 function Frames({ f, open }) {
@@ -577,7 +592,7 @@ export default function App() {
   useEffect(() => { loadContent().then(setC) }, [])
   const open = (list, i) => setBox({ list, i })
   if (!c) return <Cursor />
-  const pct = overall(c.phases)
+  const pct = overall(c.phases), hid = c.hidden || {}
   return (
     <MotionConfig reducedMotion="user">
       <Cursor />
@@ -585,11 +600,12 @@ export default function App() {
       <main>
         <Preview models={c.models || []} />
         <Animation a={c.animation} />
-        {c.fixes?.items.length > 0 && <Fixes f={c.fixes} />}
-        <Render r={c.render} open={open} />
-        {c.frames?.items.length > 0 && <Frames f={c.frames} open={open} />}
+        {!hid.fixes && c.fixes?.items.length > 0 && <Fixes f={c.fixes} />}
+        {!hid.couple && c.couple?.items.some((x) => x.before && x.after) && <Couple c={c.couple} open={open} />}
+        {!hid.render && <Render r={c.render} open={open} />}
+        {!hid.frames && c.frames?.items.length > 0 && <Frames f={c.frames} open={open} />}
         <Before r={c.render} />
-        <Picks p={c.picks} open={open} />
+        {!hid.picks && c.picks.items.length > 0 && <Picks p={c.picks} open={open} />}
         <Next c={c} pct={pct} />
         <Achieved c={c} />
         <Feedback f={c.feedback} />
