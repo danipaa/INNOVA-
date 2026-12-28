@@ -219,16 +219,16 @@
   "title": "A closer *look.*",
   "items": [
    {
-    "src": "/media/picks/grilles-vertical.webp",
-    "title": "Vertical grilles, up close",
-    "w": 1920,
-    "h": 1080
-   },
-   {
     "src": "/media/picks/casoni-golden.webp",
     "title": "Casoni Tower, golden light",
     "w": 920,
     "h": 1800
+   },
+   {
+    "src": "/media/picks/grilles-vertical.webp",
+    "title": "Vertical grilles, up close",
+    "w": 1920,
+    "h": 1080
    },
    {
     "src": "/media/picks/casoni-street.webp",
