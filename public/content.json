@@ -119,6 +119,19 @@
  ],
  "models": [
   {
+   "src": "/media/models/casoni-color.glb",
+   "title": "Casoni Tower",
+   "group": "Casoni Tower",
+   "orbit": "30deg 80deg 101%"
+  },
+  {
+   "src": "/media/models/midtown-color.glb",
+   "title": "Midtown with the Casoni Tower",
+   "group": "NYC Skyline",
+   "orbit": "30deg 64deg 42%",
+   "exposure": 0.95
+  },
+  {
    "src": "/media/models/fancoil.glb",
    "title": "Indoor Fan Coil",
    "group": "Products",
@@ -141,19 +154,6 @@
    "title": "Outdoor Unit",
    "group": "Products",
    "orbit": "35deg 74deg 98%"
-  },
-  {
-   "src": "/media/models/casoni-color.glb",
-   "title": "Casoni Tower",
-   "group": "Casoni Tower",
-   "orbit": "30deg 80deg 101%"
-  },
-  {
-   "src": "/media/models/midtown-color.glb",
-   "title": "Midtown with the Casoni Tower",
-   "group": "NYC Skyline",
-   "orbit": "30deg 64deg 42%",
-   "exposure": 0.95
   }
  ],
  "footer": {
