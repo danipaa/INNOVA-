@@ -247,7 +247,7 @@ export default function Admin() {
 
             {tab === 'couple' && c.couple && (
               <>
-                <div className="ad-head"><h2>The couple</h2><span className="ad-meta">Portrait images, 4:5. Same crop for before and after</span></div>
+                <div className="ad-head"><h2>The couple</h2><span className="ad-meta">16:9 images, zoomed in on the couple. Same crop for before and after</span></div>
                 <p className="ad-meta" style={{ marginBottom: 16, whiteSpace: 'normal' }}>{c.couple.items.some((x) => x.before && x.after) ? 'This section is on the site.' : 'This section is hidden until you add at least one “after” image.'}</p>
                 {c.couple.items.map((x, i) => (
                   <div key={i}>

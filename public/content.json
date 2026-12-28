@@ -163,13 +163,13 @@
  "animation": {
   "eyebrow": "Updated animation",
   "title": "Through the grilles, *into the room.*",
-  "text": "We zoom through the vertical grilles and straight into the room, like in the case study video. This is a preview. The final render will be in full quality.",
-  "src": "/media/animation/preview-v2.mp4",
-  "small": "/media/animation/preview-v2-small.mp4",
-  "poster": "/media/animation/preview-v2-poster.jpg",
+  "text": "We zoom through the vertical grilles and straight into the room. This is a plain working preview for movement and timing. The new couple, colors and materials come in with the final render.",
+  "src": "/media/animation/preview-v3.mp4",
+  "small": "/media/animation/preview-v3-small.mp4",
+  "poster": "/media/animation/preview-v3-poster.jpg",
   "specs": [
    "4880 × 854",
-   "21 seconds",
+   "20 seconds",
    "30 fps"
   ],
   "chapters": [
@@ -178,23 +178,23 @@
     "title": "Over Midtown"
    },
    {
-    "t": 5.3,
+    "t": 5,
     "title": "Casoni Tower"
    },
    {
-    "t": 7,
+    "t": 6.3,
     "title": "Through the grilles"
    },
    {
-    "t": 8,
+    "t": 7.4,
     "title": "In the room"
    },
    {
-    "t": 10.1,
+    "t": 9.3,
     "title": "Four systems"
    },
    {
-    "t": 16.4,
+    "t": 15.4,
     "title": "Panel closes"
    }
   ]
@@ -218,6 +218,12 @@
   "eyebrow": "Selected work",
   "title": "A closer *look.*",
   "items": [
+   {
+    "src": "/media/picks/grilles-vertical.webp",
+    "title": "Vertical grilles, up close",
+    "w": 1920,
+    "h": 1080
+   },
    {
     "src": "/media/picks/casoni-golden.webp",
     "title": "Casoni Tower, golden light",
@@ -286,7 +292,7 @@
     "l": "rounds of your notes"
    },
    {
-    "n": 21,
+    "n": 20,
     "l": "seconds of animation"
    }
   ]
@@ -324,18 +330,17 @@
     "focus": 52
    },
    {
-    "src": "/media/frames/1-3.webp",
-    "full": "/media/frames/1-3-full.webp",
-    "title": "Into the grilles",
-    "note": "Close to the vertical slats, right before we go inside.",
-    "focus": 52
+    "src": "/media/frames/v3-grilles.webp",
+    "title": "The vertical grilles",
+    "note": "Bronze slats, running top to bottom.",
+    "focus": 50
    },
    {
-    "src": "/media/frames/v2-room.webp",
-    "full": "/media/frames/v2-room-full.webp",
+    "src": "/media/frames/v3-room.webp",
+    "full": "/media/frames/v3-room-full.webp",
     "title": "Into the room",
-    "note": "The Vertical Stack is already in its wall opening.",
-    "focus": 50
+    "note": "The new couple, with the Vertical Stack in its wall opening.",
+    "focus": 16
    },
    {
     "src": "/media/frames/v2-items.webp",
@@ -385,19 +390,14 @@
  "couple": {
   "eyebrow": "The couple",
   "title": "Now they look *real.*",
-  "text": "Drag each slider to compare the first version with the new one.",
+  "text": "Drag the slider to compare the first version with the new one.",
   "beforeLabel": "Before",
   "afterLabel": "After",
   "items": [
    {
-    "name": "Him",
-    "before": "/media/uploads/2026-12-28-0002-3j7v.webp",
-    "after": "/media/uploads/2026-12-28-0006-4rbk.webp"
-   },
-   {
-    "name": "Her",
-    "before": "/media/uploads/2026-12-28-w0002-urjw.webp",
-    "after": "/media/uploads/2026-12-28-w0006-dgno.webp"
+    "name": "The couple",
+    "before": "/media/couple/both-before.webp",
+    "after": "/media/couple/both-after.webp"
    }
   ]
  },
