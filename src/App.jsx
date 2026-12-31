@@ -25,7 +25,7 @@ const link = (id) => ({ href: '#' + id, onClick: (e) => { e.preventDefault(); go
 const Eyebrow = ({ children }) => <motion.div className="mono eyebrow" {...rise()}><span className="rdot" />{children}</motion.div>
 
 /* ---------- nav ---------- */
-const LINKS = [['preview', '3D Preview'], ['animation', 'Animation'], ['render', 'Room color'], ['frames', 'Final frames'], ['next', 'Next steps'], ['feedback', 'Feedback']]
+const LINKS = [['preview', '3D Preview'], ['animation', 'Animation'], ['ideas', 'Ideas'], ['render', 'Room color'], ['frames', 'Final frames'], ['next', 'Next steps'], ['feedback', 'Feedback']]
 function Nav({ pct }) {
   const [on, setOn] = useState('preview')
   const { scrollYProgress } = useScroll()
@@ -327,6 +327,31 @@ function Frame({ f, k, n, p, gap, onOpen, go }) {
     </motion.figure>
   )
 }
+function Ideas({ d, open }) {
+  let n = 0
+  return (
+    <section className="sec" id="ideas">
+      <div className="wrap">
+        <div className="head"><div><Eyebrow>{d.eyebrow}</Eyebrow><Title text={d.title} /></div><motion.p className="side" {...rise(0.1)}>{d.text}</motion.p></div>
+        <div className="ideas">
+          {d.items.map((x) => (
+            <motion.article key={x.k} className="idea" {...rise(0.05)}>
+              <div className="idea-h"><h3><Rich text={x.title} /></h3><p>{x.text}</p></div>
+              <div className={'idea-v' + (x.images.length === 2 && !/callouts/.test(x.k) ? ' two' : '')}>
+                {x.images.map((i) => (
+                  <figure key={i.src}><button type="button" onClick={() => open({ src: i.src, title: i.label, pano: !/door|couple/.test(i.src) })} aria-label={'Open ' + i.label}><img src={i.src} alt={i.label} loading="lazy" /></button><figcaption>{i.label}</figcaption></figure>
+                ))}
+              </div>
+              {x.steps && <ol className="idea-s">{x.steps.map((t, k) => <li key={t}><b>{k + 1}</b>{t}</li>)}</ol>}
+              {x.ask && <p className="idea-q"><b>{++n}</b>{x.ask}</p>}
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+const Rich = ({ text }) => text.split('*').map((t, i) => (i % 2 ? <em key={i}>{t}</em> : t))
 function Couple({ c, open }) {
   const items = c.items.filter((x) => x.before && x.after)
   return (
@@ -600,6 +625,7 @@ export default function App() {
       <main>
         <Preview models={c.models || []} />
         <Animation a={c.animation} />
+        {!hid.ideas && c.ideas?.items.length > 0 && <Ideas d={c.ideas} open={open} />}
         {!hid.fixes && c.fixes?.items.length > 0 && <Fixes f={c.fixes} />}
         {!hid.couple && c.couple?.items.some((x) => x.before && x.after) && <Couple c={c.couple} open={open} />}
         {!hid.render && <Render r={c.render} open={open} />}

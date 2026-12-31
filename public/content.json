@@ -5,7 +5,7 @@
   "event": "AHR Expo 2027",
   "screen": "40 × 7 ft LED wall",
   "artist": "Daniyal Murtaza",
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-31",
   "milestones": {
    "expo": "2027-01-25"
   }
@@ -93,12 +93,12 @@
   },
   {
    "id": "preview",
-   "title": "Updated animation",
-   "date": "2026-12-28",
+   "title": "Five ideas, then the animation",
+   "date": "2026-12-31",
    "status": "review",
    "weight": 15,
    "approval": true,
-   "note": "Your latest notes are in. This is the only approval I need now."
+   "note": "Pick your options above. I’ll update the preview, and then it’s your final approval."
   },
   {
    "id": "render",
@@ -349,13 +349,6 @@
     "title": "The panel closes",
     "note": "Only a thin outline is left on the wall.",
     "focus": 12
-   },
-   {
-    "src": "/media/frames/2-5.webp",
-    "full": "/media/frames/2-5-full.webp",
-    "title": "Closing on the logo",
-    "note": "The room dims and your logo comes up.",
-    "focus": 50
    }
   ]
  },
@@ -395,5 +388,107 @@
    }
   ]
  },
- "hidden": {}
+ "hidden": {},
+ "ideas": {
+  "eyebrow": "Your latest feedback",
+  "title": "Five ideas, *your call.*",
+  "text": "My suggestion for each point, with one quick question. Answer in our Upwork chat and we’re ready to move.",
+  "items": [
+   {
+    "k": "unit",
+    "eyebrow": "The unit",
+    "title": "It gets its *own moment.*",
+    "text": "The unit comes forward, big and clear, then slides back into the wall. Only then do the four parts come out. First your eye is on the unit, then on what it replaces.",
+    "images": [
+     {
+      "label": "The unit steps forward",
+      "src": "/media/ideas/unit-out.webp"
+     }
+    ],
+    "steps": [
+     "Unit comes forward",
+     "Unit slides back in",
+     "Four parts come out"
+    ],
+    "ask": "Your team didn’t love the earlier in and out move. This is the in-between: one smooth move, real size, no flying around. Can we go with it?"
+   },
+   {
+    "k": "callouts",
+    "eyebrow": "The call-outs",
+    "title": "Lines or *soft streaks?*",
+    "text": "Same frame, two styles. My pick is A. The lines are calm and point straight to each part.",
+    "images": [
+     {
+      "label": "A. Clean lines",
+      "src": "/media/ideas/lines.webp"
+     },
+     {
+      "label": "B. Soft streaks",
+      "src": "/media/ideas/streaks.webp"
+     }
+    ],
+    "ask": "Which one does your team prefer, A or B?"
+   },
+   {
+    "k": "layout",
+    "eyebrow": "The layout",
+    "title": "Wide, but *easy to follow.*",
+    "text": "The screen is 40 feet wide, so I suggest using all of it. Closer together, the parts would cover the unit and each other. To guide the eye, they come out one at a time.",
+    "images": [
+     {
+      "label": "One at a time, 1 to 4",
+      "src": "/media/ideas/seq.webp"
+     }
+    ],
+    "ask": "Are you happy to keep the wide layout if the parts come out one by one?"
+   },
+   {
+    "k": "door",
+    "eyebrow": "The door",
+    "title": "Open or closed *when we enter?*",
+    "text": "You first asked for the panel to be open when we enter, so right now it only closes at the end. Your last note describes it opening too. Either way it’s one hinged door that swings and closes flush.",
+    "images": [
+     {
+      "label": "A. Already open",
+      "src": "/media/ideas/door-open.webp"
+     },
+     {
+      "label": "B. Closed, then swings open",
+      "src": "/media/ideas/door-closed.webp"
+     }
+    ],
+    "ask": "Which start do you want, A or B?"
+   },
+   {
+    "k": "ending",
+    "eyebrow": "The ending",
+    "title": "No logo. *Just the room.*",
+    "text": "The logo is out. My suggestion: the door closes, we stay on the finished room for a moment, then a soft fade to black and the video starts again.",
+    "images": [
+     {
+      "label": "Suggested last frame",
+      "src": "/media/ideas/ending.webp"
+     }
+    ],
+    "ask": "Does this ending work, or is there something else you’d like to close on?"
+   },
+   {
+    "k": "real",
+    "eyebrow": "The realism",
+    "title": "The final will look *real.*",
+    "text": "What you see now is a preview for movement and timing. In the final render, the couple, sofa and room get realistic people, real fabric, soft shadows and a full finishing pass.",
+    "images": [
+     {
+      "label": "First version",
+      "src": "/media/couple/both-before.webp"
+     },
+     {
+      "label": "New direction",
+      "src": "/media/couple/both-after.webp"
+     }
+    ],
+    "ask": ""
+   }
+  ]
+ }
 }

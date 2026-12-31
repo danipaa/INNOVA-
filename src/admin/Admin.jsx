@@ -356,7 +356,7 @@ export default function Admin() {
               <>
                 <div className="ad-head"><h2>Text</h2><span className="ad-meta">*stars* make words italic</span></div>
                 <div className="ad-grid"><div className="wide ad-show"><b>Show on the site</b>
-                  {[['fixes', 'Notes done'], ['couple', 'Couple'], ['render', 'Room color'], ['frames', 'Final frames'], ['picks', 'Images']].map(([k, l]) => (
+                  {[['ideas', 'Five ideas'], ['fixes', 'Notes done'], ['couple', 'Couple'], ['render', 'Room color'], ['frames', 'Final frames'], ['picks', 'Images']].map(([k, l]) => (
                     <label className="ad-check" key={k}><input type="checkbox" checked={!c.hidden?.[k]} onChange={(e) => set({ hidden: { ...c.hidden, [k]: !e.target.checked } })} /> {l}</label>
                   ))}</div></div>
                 {c.fixes && (
